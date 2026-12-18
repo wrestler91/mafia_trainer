@@ -1,0 +1,20 @@
+{
+  "$schema": "../schema/ruleset.schema.json",
+  "id": "fiim",
+  "title": "ФИИМ",
+  "players": 10,
+  "composition": {
+    "civilian": 6,
+    "sheriff": 1,
+    "mafia": 2,
+    "don": 1
+  },
+  "foulsMuted": 3,
+  "foulsRemoved": 4,
+  "firstDaySingleNomineeVoted": false,
+  "verified": false,
+  "notes": [
+    "⚠ Первый день: единственная выставленная кандидатура не голосуется — сверить с актуальным регламентом ФИИМ.",
+    "⚠ Фолы: 3 фола — лишение речи, 4 фола — удаление — сверить с актуальным регламентом ФИИМ."
+  ]
+}

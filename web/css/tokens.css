@@ -1,0 +1,90 @@
+/* Дизайн-токены: тёмный «покерный зал». Графит, сукно, янтарь.
+   Цвет несёт смысл: красный — красные/проверки «красный», янтарь — попил и внимание,
+   синий — ваш выбор и прогресс, фиолетовый — заявка шерифа. */
+
+:root {
+  color-scheme: dark;
+
+  /* Поверхности */
+  --bg: oklch(17.5% 0.012 255);
+  --surface: oklch(20.5% 0.014 255);
+  --surface-2: oklch(24% 0.016 255);
+  --surface-3: oklch(29% 0.018 255);
+  --rule: oklch(30% 0.016 255);
+  --rule-strong: oklch(40% 0.02 255);
+
+  --text: oklch(94% 0.008 255);
+  --text-soft: oklch(76% 0.015 255);
+  --text-faint: oklch(62% 0.018 255);   /* ≥4.5:1 на --surface */
+
+  /* Сукно стола */
+  --felt: oklch(35% 0.06 165);
+  --felt-deep: oklch(29% 0.05 165);
+  --felt-rim: oklch(26% 0.035 55);
+
+  /* Смысл */
+  --amber: oklch(82% 0.16 85);          /* попил, критический круг, заголовки дней */
+  --amber-bg: oklch(30% 0.06 85);
+  --blue: oklch(66% 0.17 255);          /* ваш выбор, прогресс, ответ */
+  --blue-bg: oklch(27% 0.06 255);
+  --violet: oklch(80% 0.1 300);         /* заявил шерифа */
+  --violet-bg: oklch(34% 0.09 300);
+  --red: oklch(70% 0.17 25);            /* красный по проверке */
+  --red-bg: oklch(66% 0.17 25);
+  --night: oklch(74% 0.1 200);          /* убит ночью: бирюзовый */
+  --night-bg: oklch(25% 0.04 200);
+  --vote: oklch(72% 0.15 50);           /* заголосован: оранжевый */
+  --vote-bg: oklch(27% 0.05 50);
+  --paper: oklch(93% 0.01 255);         /* светлая метка «выставлен» */
+  --ink: oklch(18% 0.01 255);
+
+  /* Оценки */
+  --grade-best: oklch(80% 0.15 150);
+  --grade-ok: oklch(76% 0.13 175);
+  --grade-slip: oklch(80% 0.15 85);
+  --grade-err: oklch(72% 0.16 50);
+  --grade-blunder: oklch(68% 0.19 25);
+
+  /* Типографика: две семьи */
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --font-display: var(--font-body);
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-hero: clamp(2.2rem, 1rem + 5vw, 4.5rem);
+
+  /* Ритм */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.875rem;
+  --space-4: 1.25rem;
+  --space-5: 2rem;
+  --space-6: 3.5rem;
+
+  /* Формы */
+  --radius-tag: 4px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 1px 0 oklch(100% 0 0 / 0.03) inset, 0 18px 40px -22px oklch(0% 0 0 / 0.7);
+
+  /* Движение */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --page-max: 1180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+  html { scroll-behavior: auto !important; }
+}

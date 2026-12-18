@@ -1,0 +1,281 @@
+{
+  "$schema": "schema/topics.schema.json",
+  "topics": [
+    {
+      "role": "peaceful",
+      "slug": "nomination",
+      "title": "Выставление",
+      "summary": "Кого выставить в свою речь",
+      "layers": [
+        "expert"
+      ],
+      "order": 1
+    },
+    {
+      "role": "peaceful",
+      "slug": "vote",
+      "title": "Голосование",
+      "summary": "За кого голосовать среди выставленных",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 2
+    },
+    {
+      "role": "peaceful",
+      "slug": "two-sheriffs",
+      "title": "Два шерифа",
+      "summary": "Кому из заявленных шерифов верить",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 3
+    },
+    {
+      "role": "peaceful",
+      "slug": "raise-all",
+      "title": "Подъём всех",
+      "summary": "Голосовать ли «поднять всех» при повторной ничьей",
+      "layers": [
+        "calculated"
+      ],
+      "order": 4
+    },
+    {
+      "role": "peaceful",
+      "slug": "best-move",
+      "title": "Лучший ход",
+      "summary": "Какие 3 номера назвать",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 5
+    },
+    {
+      "role": "peaceful",
+      "slug": "critical-round",
+      "title": "Критический круг",
+      "summary": "Голосование, при ошибке в котором чёрные выигрывают",
+      "layers": [
+        "calculated"
+      ],
+      "order": 6
+    },
+    {
+      "role": "peaceful",
+      "slug": "popil-2",
+      "title": "Попил 2-х",
+      "summary": "Выбор стола сведён к двум игрокам, ровно один из них чёрный",
+      "layers": [
+        "calculated"
+      ],
+      "order": 7
+    },
+    {
+      "role": "peaceful",
+      "slug": "popil-3",
+      "title": "Попил 3-х",
+      "summary": "Выбор стола сведён к трём игрокам, среди них 1 или 2 чёрных",
+      "layers": [
+        "calculated"
+      ],
+      "order": 8
+    },
+    {
+      "role": "peaceful",
+      "slug": "popil-4",
+      "title": "Попил 4-х",
+      "summary": "Выбор стола сведён к четырём игрокам, среди них 2 чёрных",
+      "layers": [
+        "calculated"
+      ],
+      "order": 9
+    },
+    {
+      "role": "sheriff",
+      "slug": "check-choice",
+      "title": "Выбор проверки",
+      "summary": "Кого проверять ночью",
+      "layers": [
+        "expert"
+      ],
+      "order": 1
+    },
+    {
+      "role": "sheriff",
+      "slug": "claim-timing",
+      "title": "Момент вскрытия",
+      "summary": "Вскрыться сразу / при выставлении / не вскрываться",
+      "layers": [
+        "expert"
+      ],
+      "order": 2
+    },
+    {
+      "role": "sheriff",
+      "slug": "checks-delivery",
+      "title": "Подача проверок",
+      "summary": "В каком порядке и как озвучить проверки",
+      "layers": [
+        "expert"
+      ],
+      "order": 3
+    },
+    {
+      "role": "sheriff",
+      "slug": "vs-false-sheriff",
+      "title": "Против лжешерифа",
+      "summary": "Как играть против контр-шерифа",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 4
+    },
+    {
+      "role": "sheriff",
+      "slug": "will",
+      "title": "Завещание",
+      "summary": "Что оставить столу при уходе",
+      "layers": [
+        "expert"
+      ],
+      "order": 5
+    },
+    {
+      "role": "sheriff",
+      "slug": "critical-round",
+      "title": "Критический круг",
+      "summary": "Как вести стол в критический круг",
+      "layers": [
+        "calculated"
+      ],
+      "order": 6
+    },
+    {
+      "role": "sheriff",
+      "slug": "popil-2",
+      "title": "Попил 2-х",
+      "summary": "Попил 2-х с учётом своих проверок",
+      "layers": [
+        "calculated"
+      ],
+      "order": 7
+    },
+    {
+      "role": "sheriff",
+      "slug": "popil-3",
+      "title": "Попил 3-х",
+      "summary": "Попил 3-х с учётом своих проверок",
+      "layers": [
+        "calculated"
+      ],
+      "order": 8
+    },
+    {
+      "role": "sheriff",
+      "slug": "popil-4",
+      "title": "Попил 4-х",
+      "summary": "Попил 4-х с учётом своих проверок",
+      "layers": [
+        "calculated"
+      ],
+      "order": 9
+    },
+    {
+      "role": "mafia",
+      "slug": "shooting",
+      "title": "Отстрел",
+      "summary": "Шериф / сильный мирный / вскрытая красная проверка",
+      "layers": [
+        "expert"
+      ],
+      "order": 1
+    },
+    {
+      "role": "mafia",
+      "slug": "false-sheriff",
+      "title": "Лжешериф",
+      "summary": "Брать ли контр-шерифа, когда и с какими проверками",
+      "layers": [
+        "expert"
+      ],
+      "order": 2
+    },
+    {
+      "role": "mafia",
+      "slug": "partner-vote",
+      "title": "Голос за партнёра",
+      "summary": "Голосовать ли в своего (сдача / «бас»)",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 3
+    },
+    {
+      "role": "mafia",
+      "slug": "nomination",
+      "title": "Выставление",
+      "summary": "Кого выставить, чтобы увести стол",
+      "layers": [
+        "expert"
+      ],
+      "order": 4
+    },
+    {
+      "role": "mafia",
+      "slug": "endgame",
+      "title": "Эндшпиль",
+      "summary": "Как дожать стол в численном равенстве",
+      "layers": [
+        "calculated"
+      ],
+      "order": 5
+    },
+    {
+      "role": "don",
+      "slug": "sheriff-search",
+      "title": "Поиск шерифа",
+      "summary": "Кого проверять ночью",
+      "layers": [
+        "expert"
+      ],
+      "order": 1
+    },
+    {
+      "role": "don",
+      "slug": "counter-sheriff",
+      "title": "Контр-шериф",
+      "summary": "Вскрываться ли самому лжешерифом",
+      "layers": [
+        "expert"
+      ],
+      "order": 2
+    },
+    {
+      "role": "don",
+      "slug": "agreement",
+      "title": "Договорка",
+      "summary": "Распределение ролей и порядок отстрелов",
+      "layers": [
+        "expert"
+      ],
+      "order": 3
+    },
+    {
+      "role": "don",
+      "slug": "shot-assignment",
+      "title": "Назначение отстрела",
+      "summary": "Кого назначить с учётом проверок",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 4
+    }
+  ]
+}

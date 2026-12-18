@@ -1,0 +1,270 @@
+/* Компоненты: панель, чип, кнопка, метки, места, стол, варианты, оценки, оверлей. */
+
+/* ---------- Панель ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-4);
+  position: relative;
+}
+.panel__title { font-size: var(--text-lg); margin: 0; }
+
+/* ---------- Чипы шапки ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: var(--text-sm); font-weight: 500; line-height: 1;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: 0.65rem 0.8rem;
+  white-space: nowrap;
+}
+.chip b { font-weight: 700; }
+.chip--blue { color: var(--blue); border-color: var(--blue); background: var(--blue-bg); }
+.chip--amber { color: var(--amber); border-color: var(--amber); background: var(--amber-bg); }
+.chip--btn { cursor: pointer; transition: background var(--duration-fast), border-color var(--duration-fast); }
+.chip--btn:hover { background: var(--surface-2); border-color: var(--text-faint); }
+
+/* ---------- Кнопки ---------- */
+.btn {
+  --btn-bg: var(--blue);
+  --btn-fg: var(--ink);
+  font: 600 var(--text-base)/1 var(--font-body);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  padding: 0.85em 1.4em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.5em;
+  transition: transform var(--duration-fast) var(--ease-out-expo), filter var(--duration-fast);
+}
+.btn:hover { filter: brightness(1.1); color: var(--btn-fg); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  --btn-bg: var(--surface-2); --btn-fg: var(--text-faint);
+  cursor: not-allowed; filter: none; transform: none;
+}
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--text); border-color: var(--rule-strong); }
+.btn--ghost:hover { background: var(--surface-2); filter: none; color: var(--text); }
+.btn--small { font-size: var(--text-sm); padding: 0.6em 1em; }
+
+/* ---------- Метки у мест ---------- */
+.mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 650 var(--mark-fs, 0.75rem)/1 var(--font-body);
+  padding: 0.28em 0.5em;
+  border-radius: var(--radius-tag);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.mark--order { background: var(--paper); color: var(--ink); }                       /* В1: выставлен по порядку */
+.mark--black { background: #000; color: #fff; border-color: #fff; }                 /* ч·9: чёрный по проверке */
+.mark--red { background: var(--red-bg); color: var(--ink); }                        /* к·6: красный по проверке */
+.mark--lh { background: transparent; color: var(--text); border-color: var(--text-soft); } /* ЛХ */
+.mark--sheriff { background: var(--violet); color: var(--ink); }                    /* Ш */
+.mark--own { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }              /* своя проверка: сплошная рамка */
+
+.dots { display: inline-flex; gap: 0.22em; }
+.dots i { width: var(--dot, 0.34rem); aspect-ratio: 1; border-radius: 50%; background: var(--amber); }
+.dots i.is-off { background: var(--surface-3); }
+
+/* ---------- Места ---------- */
+.seat {
+  --seat-size: 3.4rem;
+  position: relative;
+  width: var(--seat-size);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 700;
+  font-size: calc(var(--seat-size) * 0.42);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-3);
+  color: var(--text-soft);
+  border: 2px solid var(--rule-strong);
+  box-shadow: 0 6px 14px -6px oklch(0% 0 0 / 0.7);
+}
+.seat--me { background: var(--bg); color: #fff; border: 3px solid #fff; }
+/* Выбыли: цвет и рисунок различают причину. Ночь — бирюза и одна черта, голосование — оранжевый и крест */
+.seat--night, .seat--day { box-shadow: none; }
+.seat--night { background: var(--night-bg); color: var(--night); border: 2px dashed var(--night); }
+.seat--day { background: var(--vote-bg); color: var(--vote); border: 2px dashed var(--vote); }
+.seat--night::before, .seat--day::before {
+  content: ""; position: absolute; inset: 14%; border-radius: 50%; pointer-events: none; opacity: 0.35;
+  background: linear-gradient(to top right, transparent 47%, currentColor 47% 53%, transparent 53%);
+}
+.seat--day::before {
+  background:
+    linear-gradient(to top right, transparent 47%, currentColor 47% 53%, transparent 53%),
+    linear-gradient(to bottom right, transparent 47%, currentColor 47% 53%, transparent 53%);
+}
+/* Заявил себя шерифом: фиолетовое место */
+.seat--sheriff { background: var(--violet-bg); color: var(--violet); border-color: var(--violet); }
+/* Известные вам роли. Мафия и дон — чёрные; проверенный красный — красное место */
+.seat--black { background: #000; color: #fff; border: 2px solid var(--text-soft); }
+.seat--don { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--amber); border-color: var(--amber); }
+.seat--red { background: oklch(30% 0.08 25); color: var(--red); border: 2px solid var(--red-bg); }
+.seat--night.seat--black, .seat--night.seat--red { background: var(--night-bg); color: var(--night); border: 2px dashed var(--night); }
+.seat--day.seat--black, .seat--day.seat--red { background: var(--vote-bg); color: var(--vote); border: 2px dashed var(--vote); }
+.seat__role {
+  position: absolute; right: calc(var(--seat-size) * -0.16); bottom: calc(var(--seat-size) * -0.04);
+  font: 700 calc(var(--seat-size) * 0.22)/1 var(--font-body);
+  padding: 0.25em 0.42em; border-radius: var(--radius-tag); z-index: 2; border: 1px solid transparent;
+}
+.seat__role--mafia { background: #000; color: #fff; border-color: #fff; }
+.seat__role--don { background: #000; color: var(--amber); border-color: var(--amber); }
+.seat__role--black { background: #000; color: #fff; border-color: #fff; }
+.seat__role--red { background: var(--red-bg); color: var(--ink); }
+.seat__role--sheriff { background: var(--violet-bg); color: var(--violet); border-color: var(--violet); }
+/* Участник попила: пунктирное янтарное кольцо вокруг места */
+.seat--focus::after {
+  content: ""; position: absolute; inset: calc(var(--seat-size) * -0.13);
+  border: 2px dashed var(--amber); border-radius: 50%;
+  pointer-events: none;
+}
+/* Заявил себя шерифом */
+.seat .mark--sheriff {
+  position: absolute; top: calc(var(--seat-size) * -0.08); right: calc(var(--seat-size) * -0.2);
+  font-size: calc(var(--seat-size) * 0.26); z-index: 2;
+}
+.seat__you {
+  position: absolute; left: 50%; bottom: calc(var(--seat-size) * -0.2); translate: -50% 0;
+  font: 700 calc(var(--seat-size) * 0.2)/1 var(--font-body); letter-spacing: 0.04em;
+  background: #fff; color: var(--ink);
+  padding: 0.28em 0.55em; border-radius: var(--radius-tag); z-index: 2;
+}
+/* Кольцо-«ваш выбор» для легенды */
+.seat--pick { border: 3px solid var(--blue); background: transparent; box-shadow: none; }
+
+/* ---------- Стол ---------- */
+.board {
+  --seat-size: clamp(2rem, 8.6cqw, 4.1rem);
+  --mark-fs: clamp(0.56rem, 1.75cqw, 0.78rem);
+  --dot: clamp(0.25rem, 0.9cqw, 0.36rem);
+  --hero: 3;        /* индекс места героя (номер − 1): он всегда сидит внизу */
+  --rx: 43%; --ry: 41.5%;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  margin-inline: auto;
+}
+.felt {
+  position: absolute; inset: 22% 11% 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 38%, var(--felt), var(--felt-deep) 85%);
+  border: clamp(5px, 1.2cqw, 9px) solid var(--felt-rim);
+  box-shadow: inset 0 0 3rem oklch(0% 0 0 / 0.45), 0 24px 40px -24px oklch(0% 0 0 / 0.8);
+  display: grid; place-content: center; text-align: center; gap: 0.35em;
+  padding: 0 12%;
+}
+.felt__kicker { font: 500 clamp(0.58rem, 1.6cqw, 0.75rem)/1.2 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: oklch(80% 0.05 165); }
+.felt__main { font-size: clamp(0.95rem, 3.1cqw, 1.5rem); font-weight: 700; line-height: 1.15; color: #fff; margin: 0; }
+.felt__sub { font-size: clamp(0.62rem, 1.7cqw, 0.8rem); color: oklch(85% 0.04 165); margin: 0; }
+
+.pos {
+  --a: calc((var(--i) - var(--hero)) * 36deg + 90deg);
+  position: absolute;
+  left: calc(50% + var(--rx) * cos(var(--a)));
+  top: calc(50% + var(--ry) * sin(var(--a)));
+  translate: -50% -50%;
+  display: grid; justify-items: center;
+}
+.pos__under {
+  position: absolute; top: 100%; left: 50%; translate: -50% 0;
+  margin-top: calc(var(--seat-size) * 0.12);
+  display: grid; justify-items: center; gap: 0.3em;
+  white-space: nowrap;
+}
+.pos--me .pos__under { margin-top: calc(var(--seat-size) * 0.3); }
+.pos__marks { display: inline-flex; gap: 0.3em; }
+.pos__note { font-size: calc(var(--mark-fs) * 0.95); color: var(--text-faint); }
+.pos--out .pos__under { margin-top: calc(var(--seat-size) * 0.4); }
+
+/* ---------- Варианты ответа ---------- */
+.option {
+  display: grid; align-content: start; gap: var(--space-2);
+  text-align: left;
+  background: var(--surface-2);
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-3);
+  cursor: pointer;
+  transition: border-color var(--duration-fast), background var(--duration-fast), transform var(--duration-fast) var(--ease-out-expo);
+}
+.option:hover { border-color: var(--text-faint); transform: translateY(-2px); }
+.option__head { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); font-weight: 650; }
+.option__key {
+  display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1;
+  font: 600 var(--text-sm)/1 var(--font-mono);
+  background: var(--surface-3); color: var(--text-soft); border-radius: var(--radius-tag);
+}
+.option__sub { color: var(--text-soft); font-size: var(--text-sm); line-height: 1.4; margin: 0; }
+.option .option__grade { display: none; }
+
+.option[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-bg); }
+.option[aria-pressed="true"] .option__key { background: var(--blue); color: var(--ink); }
+
+/* После ответа */
+.option--answered { cursor: default; }
+.option--answered:hover { transform: none; border-color: var(--rule-strong); }
+.option--answered[aria-pressed="true"]:hover { border-color: var(--blue); }
+.option.option--answered .option__grade { display: inline-flex; }
+.option--best { border-color: var(--grade-best); }
+.option--best .option__key { background: var(--grade-best); color: var(--ink); }
+.option--answered:not([aria-pressed="true"]):not(.option--best) { opacity: 0.65; }
+
+/* ---------- Оценки ---------- */
+.grade {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font: 600 var(--text-xs)/1.2 var(--font-body);
+  color: var(--grade-color);
+}
+.grade::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--grade-color); flex: none; }
+.grade--best { --grade-color: var(--grade-best); }
+.grade--ok { --grade-color: var(--grade-ok); }
+.grade--slip { --grade-color: var(--grade-slip); }
+.grade--err { --grade-color: var(--grade-err); }
+.grade--blunder { --grade-color: var(--grade-blunder); }
+
+/* Полоса вероятности победы по варианту */
+.bar {
+  display: grid; grid-template-columns: 2.4rem 1fr 5.2rem; align-items: center; gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.bar > b { font-size: var(--text-lg); }
+.bar__track { height: 0.7rem; background: var(--surface-3); border-radius: var(--radius-pill); overflow: hidden; }
+.bar__fill { display: block; height: 100%; width: calc(var(--p) * 1%); background: var(--grade-color, var(--blue)); border-radius: inherit; transform-origin: left; }
+.bar__val { text-align: right; font: 500 var(--text-sm)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--grade-color, var(--text)); }
+
+/* ---------- Оверлей (разбор) ---------- */
+.overlay {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: var(--space-4) var(--space-5) var(--space-4);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 40px 80px -20px oklch(0% 0 0 / 0.8);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo), overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+}
+.overlay:not([open]) { opacity: 0; transform: translateY(12px) scale(0.98); }
+.overlay[open] { opacity: 1; transform: none; }
+@starting-style { .overlay[open] { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.overlay::backdrop { background: oklch(8% 0.01 255 / 0.72); backdrop-filter: blur(3px); }
+.overlay__close {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  width: 2.2rem; aspect-ratio: 1; display: grid; place-items: center;
+  background: transparent; border: 1px solid var(--rule-strong); border-radius: var(--radius-card);
+  color: var(--text-soft); cursor: pointer; font-size: 1.2rem; line-height: 1;
+}
+.overlay__close:hover { background: var(--surface-2); color: var(--text); }

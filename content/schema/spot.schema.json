@@ -1,0 +1,661 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "spot.schema.json",
+  "title": "Спот",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "formatVersion",
+    "id",
+    "version",
+    "status",
+    "topic",
+    "difficulty",
+    "layer",
+    "ruleset",
+    "author",
+    "phase",
+    "seats",
+    "hero",
+    "hiddenKnowledge",
+    "publicLog",
+    "speechTags",
+    "question",
+    "options",
+    "evaluation",
+    "explanation"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(peaceful|sheriff|mafia|don)-[a-z0-9-]+-\\d{3}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published",
+        "disputed"
+      ]
+    },
+    "topic": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "layer": {
+      "enum": [
+        "calculated",
+        "expert"
+      ]
+    },
+    "ruleset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "criticalRound": {
+      "type": "boolean"
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "number",
+        "stage"
+      ],
+      "properties": {
+        "period": {
+          "enum": [
+            "day",
+            "night"
+          ]
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stage": {
+          "enum": [
+            "speeches",
+            "nomination",
+            "vote",
+            "night",
+            "bestMove"
+          ]
+        }
+      }
+    },
+    "seats": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "n",
+          "status"
+        ],
+        "properties": {
+          "n": {
+            "$ref": "#/$defs/seatNo"
+          },
+          "status": {
+            "enum": [
+              "alive",
+              "killed",
+              "voted",
+              "removed"
+            ]
+          },
+          "fouls": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seat",
+        "role"
+      ],
+      "properties": {
+        "seat": {
+          "$ref": "#/$defs/seatNo"
+        },
+        "role": {
+          "enum": [
+            "peaceful",
+            "sheriff",
+            "mafia",
+            "don"
+          ]
+        }
+      }
+    },
+    "hiddenKnowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "night",
+              "seat",
+              "result"
+            ],
+            "properties": {
+              "night": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seat": {
+                "$ref": "#/$defs/seatNo"
+              },
+              "result": {
+                "enum": [
+                  "red",
+                  "black",
+                  "sheriff",
+                  "notSheriff"
+                ]
+              }
+            }
+          }
+        },
+        "partners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seat",
+              "role"
+            ],
+            "properties": {
+              "seat": {
+                "$ref": "#/$defs/seatNo"
+              },
+              "role": {
+                "enum": [
+                  "mafia",
+                  "don"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "publicLog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "discriminator": {
+          "propertyName": "type"
+        },
+        "required": [
+          "type"
+        ],
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "day",
+              "by",
+              "target"
+            ],
+            "properties": {
+              "type": {
+                "const": "nomination"
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "by": {
+                "$ref": "#/$defs/seatNo"
+              },
+              "target": {
+                "$ref": "#/$defs/seatNo"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "day",
+              "ballots"
+            ],
+            "properties": {
+              "type": {
+                "const": "vote"
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "ballots": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "target",
+                    "voters"
+                  ],
+                  "properties": {
+                    "target": {
+                      "$ref": "#/$defs/seatNo"
+                    },
+                    "voters": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "$ref": "#/$defs/seatNo"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "day",
+              "seat",
+              "how"
+            ],
+            "properties": {
+              "type": {
+                "const": "eliminated"
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seat": {
+                "$ref": "#/$defs/seatNo"
+              },
+              "how": {
+                "enum": [
+                  "voted",
+                  "removed"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "night",
+              "seat"
+            ],
+            "properties": {
+              "type": {
+                "const": "killed"
+              },
+              "night": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seat": {
+                "$ref": "#/$defs/seatNo"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "night"
+            ],
+            "properties": {
+              "type": {
+                "const": "miss"
+              },
+              "night": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "night",
+              "by",
+              "seats"
+            ],
+            "properties": {
+              "type": {
+                "const": "bestMove"
+              },
+              "night": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "by": {
+                "$ref": "#/$defs/seatNo"
+              },
+              "seats": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "$ref": "#/$defs/seatNo"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "speechTags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "speaker",
+          "tag"
+        ],
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "speaker": {
+            "$ref": "#/$defs/seatNo"
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "args": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/seatNo"
+            }
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "vote",
+            "nominate",
+            "shoot",
+            "check",
+            "bestMove",
+            "free"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "focusSeats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/seatNo"
+          }
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "action",
+          "text"
+        ],
+        "properties": {
+          "key": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "object",
+            "discriminator": {
+              "propertyName": "type"
+            },
+            "required": [
+              "type"
+            ],
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "target"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "vote",
+                      "nominate",
+                      "shoot",
+                      "check"
+                    ]
+                  },
+                  "target": {
+                    "$ref": "#/$defs/seatNo"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "targets"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "bestMove"
+                  },
+                  "targets": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "$ref": "#/$defs/seatNo"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "label"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "free"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "grade"
+        ],
+        "properties": {
+          "key": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "grade": {
+            "enum": [
+              "best",
+              "ok",
+              "slip",
+              "err",
+              "blunder"
+            ]
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principle"
+      ],
+      "properties": {
+        "principle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "typicalMistake": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "trueRoles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seat",
+          "role"
+        ],
+        "properties": {
+          "seat": {
+            "$ref": "#/$defs/seatNo"
+          },
+          "role": {
+            "enum": [
+              "mafia",
+              "don",
+              "sheriff"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "seatNo": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    }
+  }
+}

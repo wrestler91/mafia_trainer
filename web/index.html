@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренировка · Мафия-тренажёр</title>
+  <meta name="description" content="Тренировка по спортивной мафии: выберите роль, темы и сложность.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/trainer.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="app">
+  <header class="topbar">
+    <div class="topbar__left">
+      <a class="topbar__brand" href="./">Тренировка</a>
+      <a class="topbar__link" href="library">Библиотека</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page__title">Что тренируем</h1>
+    <form id="select-form" class="select">
+      <fieldset class="select__group">
+        <legend>Роль</legend>
+        <div class="select__choices" id="role-list"></div>
+      </fieldset>
+      <fieldset class="select__group" id="topic-fieldset">
+        <legend>Темы</legend>
+        <div class="select__choices" id="topic-list"></div>
+      </fieldset>
+      <fieldset class="select__group">
+        <legend>Сложность</legend>
+        <div class="select__choices" id="difficulty-list"></div>
+      </fieldset>
+      <label class="select__count">Количество спотов
+        <input type="number" id="count" name="count" min="1">
+      </label>
+      <p id="available" aria-live="polite"></p>
+      <button class="btn" type="submit" id="start">Начать</button>
+    </form>
+    <p id="history-summary"></p>
+    <p class="load-error" id="load-error" role="alert" hidden></p>
+  </main>
+
+  <script type="module" src="js/select/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "$schema": "schema/tags.schema.json",
+  "note": "Выставления и лучший ход хранятся как события publicLog (nomination, bestMove), а не как теги речи.",
+  "tags": [
+    {
+      "id": "claim_sheriff",
+      "group": "role",
+      "args": "none",
+      "text": "Вскрылся шерифом",
+      "engineRelevant": true
+    },
+    {
+      "id": "check_red",
+      "group": "check",
+      "args": "seat",
+      "text": "Проверка {seat}: красный",
+      "engineRelevant": true
+    },
+    {
+      "id": "check_black",
+      "group": "check",
+      "args": "seat",
+      "text": "Проверка {seat}: чёрный",
+      "engineRelevant": true
+    },
+    {
+      "id": "accuses",
+      "group": "position",
+      "args": "seat",
+      "text": "Называет {seat} чёрным",
+      "engineRelevant": true
+    },
+    {
+      "id": "defends",
+      "group": "position",
+      "args": "seat",
+      "text": "Защищает {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "version",
+      "group": "version",
+      "args": "list",
+      "text": "Видит чёрными {list}",
+      "engineRelevant": true
+    },
+    {
+      "id": "vote_intent",
+      "group": "vote",
+      "args": "seat",
+      "text": "Будет голосовать в {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "silent",
+      "group": "behaviour",
+      "args": "none",
+      "text": "Молчит",
+      "engineRelevant": false
+    },
+    {
+      "id": "vague",
+      "group": "behaviour",
+      "args": "none",
+      "text": "Размыто, без версии",
+      "engineRelevant": false
+    },
+    {
+      "id": "aggressive",
+      "group": "behaviour",
+      "args": "none",
+      "text": "Агрессивен",
+      "engineRelevant": false
+    },
+    {
+      "id": "changed_position",
+      "group": "behaviour",
+      "args": "none",
+      "text": "Сменил позицию",
+      "engineRelevant": false
+    }
+  ]
+}

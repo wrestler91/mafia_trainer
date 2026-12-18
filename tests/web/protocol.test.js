@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { buildProtocol } from "../../web/js/spot/protocol.js";
+import { loadDemoPublicSpot } from "../helpers/fixtures.js";
+
+const protocol = buildProtocol(loadDemoPublicSpot());
+const block = (title) => protocol.find((b) => b.title === title);
+
+test("demo protocol has the expected blocks", () => {
+  assert.deepEqual(protocol.map((b) => b.title), ["Ночь 0", "День 1", "Ночь 1", "День 2", "Ночь 2", "День 3"]);
+});
+
+test("speeches of one speaker collapse into one row", () => {
+  assert.deepEqual({ ...block("День 2").rows[0] }, { label: "речь 6", text: "Вскрылся шерифом; Проверка 9: чёрный", isResult: false });
+});
+
+test("day 1 vote row and results", () => {
+  const rows = block("День 1").rows;
+  assert.equal(rows.find((r) => r.label === "голос.").text, "за 3: 2, 4, 6 · за 8: 1, 3, 5, 7, 8, 9, 10");
+  assert.equal(rows.find((r) => r.label === "выставл.").text, "3 (выставил 5), 8 (выставил 1)");
+  assert.deepEqual(rows.find((r) => r.label === "итог"), { label: "итог", text: "Ушёл 8", isResult: true });
+  assert.equal(block("Ночь 1").rows[0].text, "Убит 2");
+  assert.deepEqual(block("Ночь 1").rows[1], { label: "ЛХ 2", text: "3, 6, 9", isResult: false });
+});
+
+test("miss, removal and a second vote render", () => {
+  const spot = loadDemoPublicSpot();
+  spot.publicLog = spot.publicLog.map((e) => (e.type === "killed" && e.night === 2 ? { type: "miss", night: 2 } : e));
+  spot.publicLog.push({ type: "vote", day: 3, ballots: [{ target: 9, voters: [1] }] });
+  spot.publicLog.push({ type: "eliminated", day: 3, seat: 9, how: "removed" });
+  const p = buildProtocol(spot);
+  assert.equal(p.find((b) => b.title === "Ночь 2").rows[0].text, "Промах");
+  const day3 = p.find((b) => b.title === "День 3").rows;
+  assert.equal(day3.filter((r) => r.label === "голос.").length, 1);
+  assert.equal(day3.find((r) => r.label === "итог").text, "Удалён 9");
+});
+
+test("night phase includes the night block of the current number", () => {
+  const spot = loadDemoPublicSpot();
+  spot.phase = { period: "night", number: 2, stage: "night" };
+  assert.equal(buildProtocol(spot).at(-1).title, "Ночь 2");
+});

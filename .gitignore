@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dist.tmp/
+test-results/
+playwright-report/
+.env
+.claude/
+.thoughts/
+.vscode/
+
+
+# Логи, окружение, ОС и редакторы
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+coverage/
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+*.tmp

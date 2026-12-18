@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спот · Мафия-тренажёр</title>
+  <meta name="description" content="Тренировка по спортивной мафии: ситуация за столом, решение, разбор.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/trainer.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#decision">К вопросу</a>
+
+  <header class="topbar">
+    <div class="topbar__left">
+      <a class="topbar__brand" href="./">Тренировка</a>
+      <p class="topbar__topic"><span id="topic-role"></span> · <span id="topic-title"></span></p>
+      <div class="topbar__progress" id="progress-wrap" hidden>
+        <span id="progress-text"></span>
+        <span class="progress" id="progress-bar" role="progressbar" aria-label="Прогресс тренировки" aria-valuemin="0"><i></i></span>
+      </div>
+    </div>
+    <div class="topbar__chips">
+      <button class="chip chip--btn legend-toggle" type="button" id="legend-show" aria-controls="legend" aria-expanded="false">Легенда</button>
+      <span class="chip" id="chip-ruleset"></span>
+      <span class="chip" id="chip-phase"></span>
+      <span class="chip">Вы: <b id="role-chip"></b></span>
+      <span class="chip" id="chip-difficulty">Сложность <span class="difficulty" id="difficulty-dots" role="img"></span></span>
+      <span class="chip chip--blue" id="chip-layer"></span>
+      <span class="chip chip--amber" id="chip-critical" hidden>Критический круг</span>
+    </div>
+  </header>
+
+  <div class="load-error" id="load-error-box" hidden>
+    <p id="load-error" role="alert"></p>
+    <a class="btn btn--ghost" id="skip" hidden>Пропустить спот</a>
+  </div>
+
+  <main class="spot">
+
+    <!-- Слева: легенда (скрывается, скроллится отдельно) -->
+    <aside class="spot__legend panel panel--scroll" id="legend" aria-labelledby="legend-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="legend-title">Легенда</h2>
+        <button class="btn btn--ghost btn--small" type="button" id="legend-hide" aria-controls="legend" aria-expanded="true">Скрыть</button>
+      </div>
+      <div class="scroll" id="legend-scroll" tabindex="0" role="region" aria-label="Содержимое легенды">
+        <p class="eyebrow legend-group">Места</p>
+        <ul class="legend">
+          <li><span class="seat"></span><span>В игре, роль неизвестна</span></li>
+          <li><span class="seat seat--me"></span><span>Вы</span></li>
+          <li><span class="seat seat--night"></span><span>Убит ночью (Н)</span></li>
+          <li><span class="seat seat--day"></span><span>Ушёл голосованием (Д)</span></li>
+          <li><span class="seat seat--sheriff"></span><span>Вскрылся шерифом</span></li>
+          <li data-for="mafia don"><span class="seat seat--black"><i class="seat__role seat__role--mafia">М</i></span><span>Мафия (известна вам)</span></li>
+          <li data-for="mafia don"><span class="seat seat--black seat--don"><i class="seat__role seat__role--don">Дон</i></span><span>Дон (известен вам)</span></li>
+          <li data-for="sheriff don"><span class="seat seat--red"><i class="seat__role seat__role--red">к</i></span><span>Проверен вами: красный</span></li>
+          <li data-for="sheriff"><span class="seat seat--black"><i class="seat__role seat__role--black">ч</i></span><span>Проверен вами: чёрный</span></li>
+          <li data-for="don"><span class="seat seat--red"><i class="seat__role seat__role--sheriff">Ш</i></span><span>Проверен вами: шериф</span></li>
+        </ul>
+
+        <p class="eyebrow legend-group">Заявки и проверки</p>
+        <ul class="legend legend--wide">
+          <li><span class="mark mark--sheriff">Ш</span><span>Заявил себя шерифом</span></li>
+          <li><span class="mark mark--red">к·6</span><span>«Красный» по проверке игрока 6</span></li>
+          <li><span class="mark mark--black">ч·9</span><span>«Чёрный» по проверке игрока 9</span></li>
+        </ul>
+        <p class="legend__note">Это заявления за столом, не факты. Свои проверки (шериф, дон) отмечаются сплошной рамкой.</p>
+
+        <p class="eyebrow legend-group">Отметки</p>
+        <ul class="legend legend--wide">
+          <li><span class="seat seat--focus"></span><span>Участник попила</span></li>
+          <li><span class="mark mark--order">В1</span><span>Выставлен, порядок выставления</span></li>
+          <li><span class="mark mark--lh">ЛХ</span><span>Назван в лучшем ходе</span></li>
+          <li><span class="dots"><i></i><i></i><i class="is-off"></i><i class="is-off"></i></span><span>Фолы (из 4)</span></li>
+          <li><span class="seat seat--pick"></span><span>Ваш выбор</span></li>
+        </ul>
+
+        <p class="legend__box" id="role-box"></p>
+      </div>
+    </aside>
+
+    <!-- Центр: стол и решение, без прокрутки -->
+    <div class="spot__main">
+      <div class="stage">
+        <div class="board" id="board" role="group" aria-label="Стол"></div>
+      </div>
+
+      <section class="decision panel" id="decision" aria-labelledby="q-title">
+        <div class="decision__q">
+          <h2 id="q-title"></h2>
+          <p class="decision__order" id="order"></p>
+        </div>
+        <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
+        <div class="decision__foot">
+          <p class="decision__hint" id="q-hint"></p>
+          <div class="decision__actions">
+            <button class="btn" type="button" id="submit" disabled>Ответить</button>
+            <button class="btn btn--ghost" type="button" id="reopen" hidden>Показать разбор</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Справа: протокол (колесо мыши листает его) -->
+    <aside class="spot__log panel panel--scroll" aria-labelledby="log-title">
+      <div class="panel__head"><h2 class="panel__title" id="log-title">Протокол</h2></div>
+      <div class="scroll scroll--log" id="log-scroll" tabindex="0" role="region" aria-label="Протокол партии"></div>
+    </aside>
+  </main>
+
+  <!-- Разбор: оверлей -->
+  <dialog class="overlay" id="analysis" aria-labelledby="analysis-title">
+    <button class="overlay__close" type="button" id="analysis-x" aria-label="Закрыть разбор">×</button>
+    <p class="eyebrow">Разбор</p>
+    <div class="verdict">
+      <h2 id="analysis-title">Ваш ответ: <span id="verdict-answer"></span></h2>
+      <span class="grade" id="verdict-grade"></span>
+    </div>
+    <h3 id="evals-title">Оценки вариантов</h3>
+    <ol class="evals" id="evals" aria-labelledby="evals-title"></ol>
+    <div class="explain" id="explain"></div>
+    <section class="true-roles" id="true-roles" hidden aria-labelledby="true-roles-title">
+      <h3 id="true-roles-title">Как было на самом деле</h3>
+      <ul id="true-roles-list"></ul>
+    </section>
+    <div class="overlay__actions">
+      <a class="btn" id="next" hidden>Следующий спот</a>
+      <a class="btn btn--ghost" id="topic-link">В библиотеку темы</a>
+      <button class="btn btn--ghost" type="button" id="reset">Ещё раз</button>
+      <button class="btn btn--ghost" type="button" id="analysis-close">Закрыть</button>
+      <a class="btn btn--ghost" id="dispute" target="_blank" rel="noopener noreferrer" hidden>Отметить спорным</a>
+    </div>
+    <p class="disclaimer" id="disclaimer" hidden></p>
+  </dialog>
+
+  <script type="module" src="js/trainer/main.js"></script>
+</body>
+</html>

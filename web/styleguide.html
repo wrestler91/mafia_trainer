@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стайлгайд — Мафия-тренажёр</title>
+  <meta name="description" content="Визуальная система тренажёра по спортивной мафии: тёмный стол, янтарь, графит.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .sg-hero { padding-block: var(--space-6) var(--space-5); border-bottom: 1px solid var(--rule); }
+    .sg-hero h1 em { color: var(--amber); font-style: normal; }
+    .sg-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--space-3); }
+    .sw { border: 1px solid var(--rule); border-radius: var(--radius-card); overflow: hidden; background: var(--surface); }
+    .sw i { display: block; height: 3.5rem; background: var(--c); }
+    .sw span { display: block; padding: var(--space-2) var(--space-3); font: 500 var(--text-xs)/1.4 var(--font-mono); color: var(--text-soft); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .sg-states { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-5); padding: var(--space-5) var(--space-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-panel); }
+    .sg-states figure { margin: 0; display: grid; justify-items: center; gap: var(--space-3); color: var(--text-soft); font-size: var(--text-xs); }
+    .sg-stack { display: grid; gap: var(--space-3); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="sg-hero">
+    <div class="wrap">
+      <p class="eyebrow">Визуальная система · v0.2 · тёмная тема</p>
+      <h1>Мафия-<em>тренажёр</em></h1>
+      <p style="font-size: var(--text-lg); max-width: 44ch; color: var(--text-soft)">Решение за столом — как рука в покере: всё нужное видно сразу, шум убран. Графит, зелёное сукно и янтарь для внимания.</p>
+      <p><a class="btn" href="trainer.html">Открыть спот →</a></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="palette">
+      <div class="wrap">
+        <p class="eyebrow">01 · Палитра</p>
+        <h2 id="palette">Цвет несёт смысл</h2>
+        <div class="sg-swatches">
+          <div class="sw"><i style="--c: var(--bg)"></i><span>bg · фон</span></div>
+          <div class="sw"><i style="--c: var(--surface)"></i><span>surface · панели</span></div>
+          <div class="sw"><i style="--c: var(--surface-3)"></i><span>surface-3 · места</span></div>
+          <div class="sw"><i style="--c: var(--felt)"></i><span>felt · сукно</span></div>
+          <div class="sw"><i style="--c: var(--amber)"></i><span>amber · попил, день</span></div>
+          <div class="sw"><i style="--c: var(--blue)"></i><span>blue · ваш выбор</span></div>
+          <div class="sw"><i style="--c: var(--violet)"></i><span>violet · шериф (Ш)</span></div>
+          <div class="sw"><i style="--c: var(--red-bg)"></i><span>red · «красный»</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="type">
+      <div class="wrap sg-grid">
+        <div>
+          <p class="eyebrow">02 · Типографика</p>
+          <h2 id="type">Inter + IBM Plex Mono</h2>
+          <p>Inter — интерфейс, номера и заголовки. Plex Mono — только метки разделов и номера ночей/дней в протоколе.</p>
+          <p class="eyebrow">Метка раздела</p>
+          <p style="color: var(--text-soft)">Основной текст разбора: шериф проверил №3 и получил чёрную проверку.</p>
+        </div>
+        <div class="sg-stack">
+          <h1 aria-hidden="true" style="margin:0">3 · 6 · 9</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="seats">
+      <div class="wrap">
+        <p class="eyebrow">03 · Места и метки</p>
+        <h2 id="seats">Состояния места</h2>
+        <div class="sg-states">
+          <figure><span class="seat">1</span>в игре</figure>
+          <figure><span class="seat seat--me">4<span class="seat__you">ВЫ</span></span>вы</figure>
+          <figure><span class="seat seat--night">2</span>убит ночью</figure>
+          <figure><span class="seat seat--day">8</span>заголосован</figure>
+          <figure><span class="seat seat--sheriff">3</span>вскрылся шерифом</figure>
+          <figure><span class="seat seat--black">6<i class="seat__role seat__role--mafia">М</i></span>мафия</figure>
+          <figure><span class="seat seat--black seat--don">9<i class="seat__role seat__role--don">Дон</i></span>дон</figure>
+          <figure><span class="seat seat--red">1<i class="seat__role seat__role--red">к</i></span>проверен: красный</figure>
+          <figure><span class="seat seat--black">5<i class="seat__role seat__role--black">ч</i></span>проверен: чёрный</figure>
+          <figure><span class="seat seat--focus">3</span>попил</figure>
+                    <figure><span class="seat seat--pick">5</span>ваш выбор</figure>
+        </div>
+        <p class="sg-row" style="margin-top: var(--space-4)">
+          <span class="mark mark--order">В1</span>
+          <span class="mark mark--black">ч·9</span>
+          <span class="mark mark--red">к·6</span>
+          <span class="mark mark--lh">ЛХ</span>
+          <span class="dots"><i></i><i></i><i class="is-off"></i><i class="is-off"></i></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="chips">
+      <div class="wrap sg-grid">
+        <div>
+          <p class="eyebrow">04 · Чипы и кнопки</p>
+          <h2 id="chips">Шапка и действия</h2>
+          <p class="sg-row">
+            <span class="chip">ФИИМ</span>
+            <span class="chip chip--blue">Ответ: рассчитано</span>
+            <span class="chip chip--amber">Критический круг</span>
+          </p>
+          <p class="sg-row">
+            <button class="btn" type="button">Ответить</button>
+            <button class="btn" type="button" disabled>Ответить</button>
+            <button class="btn btn--ghost" type="button">Скрыть</button>
+          </p>
+        </div>
+        <div>
+          <p class="eyebrow">05 · Оценки</p>
+          <h2>Шкала</h2>
+          <p class="sg-row">
+            <span class="grade grade--best">Лучший</span>
+            <span class="grade grade--ok">Приемлемый</span>
+            <span class="grade grade--slip">Неточность</span>
+            <span class="grade grade--err">Ошибка</span>
+            <span class="grade grade--blunder">Грубая ошибка</span>
+          </p>
+          <div class="sg-stack">
+            <div class="bar" style="--grade-color: var(--grade-best)"><b>6</b><span class="bar__track"><span class="bar__fill" style="--p:62"></span></span><span class="bar__val">62%</span></div>
+            <div class="bar" style="--grade-color: var(--grade-slip)"><b>3</b><span class="bar__track"><span class="bar__fill" style="--p:54"></span></span><span class="bar__val">54%</span></div>
+            <div class="bar" style="--grade-color: var(--grade-blunder)"><b>9</b><span class="bar__track"><span class="bar__fill" style="--p:21"></span></span><span class="bar__val">21%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="options">
+      <div class="wrap">
+        <p class="eyebrow">06 · Варианты ответа</p>
+        <h2 id="options">Карточки решения</h2>
+        <div class="sg-grid">
+          <button class="option" type="button" aria-pressed="false"><span class="option__head"><span class="option__key">A</span>Голосовать в 9</span><span class="option__sub">Обычное состояние.</span></button>
+          <button class="option" type="button" aria-pressed="true"><span class="option__head"><span class="option__key">B</span>Голосовать в 6</span><span class="option__sub">Выбрано: синяя рамка.</span></button>
+          <button class="option option--answered option--best" type="button" aria-disabled="true"><span class="option__head"><span class="option__key">C</span>Голосовать в 3</span><span class="option__sub">После ответа: лучший вариант.</span><span class="option__grade grade grade--best">Лучший</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

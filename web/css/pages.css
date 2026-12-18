@@ -1,0 +1,45 @@
+/* Экраны выбора тренировки и библиотеки: колонка с ритмом отступов, выбор — чипами. */
+.topbar__link { color: var(--text-soft); text-decoration: none; font-size: var(--text-sm); }
+.topbar__link:hover, .topbar__link:focus-visible { color: var(--amber); }
+
+.page { width: min(100% - 2rem, 46rem); margin: var(--space-5) auto var(--space-6); }
+.page__title { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+
+.select { display: grid; gap: var(--space-4); }
+.select__group {
+  margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--rule);
+  border-radius: var(--radius-panel); background: var(--surface);
+}
+.select__group legend { padding: 0 var(--space-2); font: 600 var(--text-2xs)/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+.select__choices { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.select__choice { position: relative; }
+.select__choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.select__choice span {
+  display: inline-block; padding: var(--space-1) var(--space-3); border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--text-soft);
+  transition: background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+}
+.select__choice:hover span { background: var(--surface-2); color: var(--text); }
+.select__choice input:checked + span { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+.select__choice input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+.select__count { display: grid; gap: var(--space-1); font-size: var(--text-sm); color: var(--text-soft); max-width: 12rem; }
+.select__count input {
+  padding: var(--space-2) var(--space-3); background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--rule-strong); border-radius: var(--radius-card); font: inherit;
+}
+.select__count input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+#available { margin: 0; color: var(--text-soft); }
+#history-summary { margin-top: var(--space-4); color: var(--text-faint); font-size: var(--text-sm); }
+.page .load-error { margin: var(--space-4) 0; }
+
+.topic { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-card); scroll-margin-top: var(--space-5); }
+.topic--filled { border-left: 3px solid var(--amber); }
+.topic:target { border-color: var(--amber); }
+.topic h3 { margin-bottom: var(--space-1); }
+.topic p { margin-bottom: var(--space-2); color: var(--text-soft); font-size: var(--text-sm); }
+.topic__layers { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.topic__empty { color: var(--text-faint); }
+.topic__spots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.topic__spot { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+.topic__spot a { color: var(--blue); }
+.topic__spot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
