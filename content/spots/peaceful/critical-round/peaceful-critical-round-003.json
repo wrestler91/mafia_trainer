@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-critical-round-003",
+  "version": 2,
+  "status": "published",
+  "topic": "critical-round",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "killed"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 5
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 9,
+          "voters": [
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 10,
+          "voters": []
+        },
+        {
+          "target": 7,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 1
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 5,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 10
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "check_black",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "check_red",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "Критический круг: за столом 7. Оба шерифа дали красным убитого ночью 1. Красным 7 называет только игрок 6, и сам 7 предлагает вывести 3. 3 вскрылся шерифом первым и называет 6 чёрным.",
+    "focusSeats": [
+      3,
+      6,
+      7
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 3
+      },
+      "text": "Вскрылся шерифом первым. Чёрный по проверке 6. Назван 7 и 6."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 6
+      },
+      "text": "Вскрылся шерифом вторым. Чёрный по проверке 3. Подтверждает красным 7."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 10
+      },
+      "text": "Выставлен 8. Прямых оснований нет."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "blunder",
+      "comment": "Идти за 7 нельзя: его «красный цвет» держится на словах 6, а 6 — вторая заявка, названная чёрным первой."
+    },
+    {
+      "key": "B",
+      "grade": "best",
+      "comment": "Цвет 7 не установлен — это половина спора двух шерифов. Решаете спор «кому верить», а не «за кем идти»."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Уход в третью версию разваливает голосование и не решает спор двух шерифов."
+    }
+  ],
+  "explanation": {
+    "principle": "Исключение из правила «следуй за проверенным красным»: сначала убедитесь, что цвет действительно установлен. Источник: Новик, «Мафия в стиле Дзен», стр. 140–142, 149–150.",
+    "calculation": "Один из двух заявленных шерифов — чёрный. 7 «проверен» красным только вторым шерифом (6), поэтому он тоже не точка опоры: если 6 чёрный, 7 может быть его союзником. Как и в теме «Два шерифа», при прочих равных чаще верна первая заявка — это эвристика, её подтверждает экспертное ревью, а не математическое доказательство. Если бы 7 был подтверждён единственным шерифом без контр-заявки, следовало бы идти за ним.",
+    "typicalMistake": "Считать «проверенным красным» любого, кого назвал красным какой-то из шерифов."
+  }
+}

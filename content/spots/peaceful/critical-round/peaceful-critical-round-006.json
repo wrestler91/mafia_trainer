@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-critical-round-006",
+  "version": 2,
+  "status": "published",
+  "topic": "critical-round",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 10,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        6
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            4
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 10,
+          "voters": []
+        },
+        {
+          "target": 5,
+          "voters": [
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 9
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 4,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 6,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 10,
+      "target": 3
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 9,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        4
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 4,
+      "tag": "accuses",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 4,
+      "tag": "vote_intent",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "vote_intent",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "accuses",
+      "args": [
+        4
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "aggressive"
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "Критический круг: за столом 7, чёрных трое. Шериф 9 вскрылся один, красная проверка — игрок 4. 4 просит голосовать в 6, 6 нападает на 4. Ваша версия — 3, а опровергающих фактов нет.",
+    "focusSeats": [
+      6,
+      4,
+      3
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 6
+      },
+      "text": "Выставлен 4 (проверенный красный). Агрессивен, нападает на 4."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 3
+      },
+      "text": "Выставлен вами. Заявленных голосов нет."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 4
+      },
+      "text": "Проверенный красный (шериф 9: красная проверка)."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Поддерживаете направление проверенного красного. Агрессия 6 против единственной опоры стола — дополнительный сигнал."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Ваш одиночный голос разрушает необходимое большинство. Версию про 3 вы уже озвучили."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Голос против достоверной красной проверки — это прямая помощь мафии."
+    }
+  ],
+  "explanation": {
+    "principle": "Не отдавайте одиночный голос за свою версию, если цвет лидера достоверен, а его решение не противоречит известным фактам. Источник: Новик, «Мафия в стиле Дзен», стр. 140–142, 149–150.",
+    "calculation": "Красных четверо, чёрных трое. Четыре красных голоса в одного кандидата — большинство из семи. Стоит одному красному отделиться, и у мафии уже не меньше голосов, чем у города. Исключение: если проверенный красный предлагает кандидата, противоречащего проверке шерифа (например, красного по проверке), его решение ошибочно, и идти за ним не нужно — следующий спот.",
+    "typicalMistake": "Голосовать по своей версии, потому что «лидер может ошибаться», хотя никаких фактов против него нет."
+  }
+}

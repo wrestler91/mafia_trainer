@@ -40,3 +40,20 @@ test("night phase includes the night block of the current number", () => {
   spot.phase = { period: "night", number: 2, stage: "night" };
   assert.equal(buildProtocol(spot).at(-1).title, "Ночь 2");
 });
+
+test("first-day split renders as one short row", () => {
+  const splitText = (decidedBy) => {
+    const spot = loadDemoPublicSpot();
+    spot.publicLog = [{ type: "split", day: 1, seats: [1, 5], decidedBy }, ...spot.publicLog.filter((e) => e.day !== 1)];
+    return buildProtocol(spot).find((b) => b.title === "День 1").rows;
+  };
+  assert.deepEqual(splitText(1), [{ label: "попил", text: "Попились 1 и 5 по просьбе 1-го игрока", isResult: true }]);
+  assert.equal(splitText(10)[0].text, "Попились 1 и 5 по решению 10-го игрока");
+});
+
+test("a nominee without votes is shown with a dash", () => {
+  const spot = loadDemoPublicSpot();
+  spot.publicLog.push({ type: "vote", day: 3, ballots: [{ target: 9, voters: [1] }, { target: 6, voters: [] }] });
+  const rows = buildProtocol(spot).find((b) => b.title === "День 3").rows;
+  assert.equal(rows.find((r) => r.label === "голос.").text, "за 9: 1 · за 6: —");
+});

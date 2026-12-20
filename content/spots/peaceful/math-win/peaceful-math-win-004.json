@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-math-win-004",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 2,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 2,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "killed"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        3
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 6
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 6,
+      "seats": [
+        1,
+        3,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 7
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        5
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "accuses",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 10,
+      "tag": "accuses",
+      "args": [
+        5
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "За столом 9. Единственный шериф 2 жив, красная проверка — 5. Вас, 7 и 9 весь стол принимает красными (условие спота).",
+    "focusSeats": [
+      1,
+      3,
+      8,
+      10
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 8
+      },
+      "text": "Не проверен. Выставлен 5."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 7
+      },
+      "text": "Красный для всего стола. Выставлен 1."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 5
+      },
+      "text": "Красная проверка шерифа 2. Выставлен 10."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Голос в остаток: 1, 3, 8, 10. Среди этих четверых все трое чёрных."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Вы тратите единственную допустимую ошибку на известного красного."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Проверка единственного шерифа достоверна: это заведомо красный."
+    }
+  ],
+  "explanation": {
+    "principle": "На девяти пять известных красных — уже математическая победа: в остатке трое чёрных и одно право на ошибку. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Красные: 2, 4, 5, 7 и 9. В остатке четверо, чёрных трое. Даже если первым уйдёт красный из остатка, на семи останутся трое неизвестных, и все они чёрные. Исключение: ошибка допустима ровно одна, и её нельзя тратить на своих.",
+    "typicalMistake": "Голосовать в известного красного, потому что «на девяти ещё рано бояться ошибки»."
+  },
+  "trueRoles": [
+    {
+      "seat": 8,
+      "role": "don"
+    },
+    {
+      "seat": 1,
+      "role": "mafia"
+    },
+    {
+      "seat": 10,
+      "role": "mafia"
+    },
+    {
+      "seat": 2,
+      "role": "sheriff"
+    }
+  ]
+}

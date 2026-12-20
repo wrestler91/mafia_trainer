@@ -3,7 +3,8 @@ import { MAX_FOULS, SEAT_COUNT, SPOT_FORMAT_VERSION, TARGET_ACTIONS } from "../.
 const issue = (code, message) => ({ code, message });
 const ALL_SEATS = Array.from({ length: SEAT_COUNT }, (_, i) => i + 1);
 // Порядок внутри дня: выставление → голосование → итог
-const SUB_ORDER = { nomination: 1, vote: 2, eliminated: 3 };
+const SUB_ORDER = { nomination: 1, vote: 2, split: 2, eliminated: 3 };
+const FIRST_SEAT = 1;
 
 const eventsOf = (spot, type) => spot.publicLog.filter((e) => e.type === type);
 const lastPlayedNight = (spot) => (spot.phase.period === "night" ? spot.phase.number : spot.phase.number - 1);
@@ -125,7 +126,7 @@ export function checkLogOrder(spot) {
 // В текущий день ещё не могло быть событий, которые идут после текущей стадии
 function stageForbids(stage, type) {
   if (stage === "speeches" || stage === "nomination") {
-    return type === "vote" || type === "eliminated";
+    return type === "vote" || type === "split" || type === "eliminated";
   }
   return stage === "vote" && type === "eliminated";
 }
@@ -293,6 +294,18 @@ export function checkActors(spot) {
     }
   }
   return issues;
+}
+
+// Негласное правило первого дня: 1-й пилится с кем-то (в том числе с 10-м), оба остаются, других событий нет
+export function checkFirstDay(spot) {
+  const { period, number } = spot.phase;
+  const events = spot.publicLog.filter((e) => e.day === 1);
+  if (period === "day" && number === 1 && events.length === 0) {
+    return [];
+  }
+  const [split] = events;
+  const ok = events.length === 1 && split.type === "split" && split.seats.includes(FIRST_SEAT);
+  return ok ? [] : [issue("FIRST_DAY_SPLIT", "В день 1 нужно одно событие split: 1-й и ещё один игрок")];
 }
 
 export function checkUniqueIds(spots) {

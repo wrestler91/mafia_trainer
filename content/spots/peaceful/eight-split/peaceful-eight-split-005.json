@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-eight-split-005",
+  "version": 1,
+  "status": "published",
+  "topic": "eight-split",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "killed"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 10
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 10,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 1,
+          "voters": [
+            2
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            3,
+            7
+          ]
+        },
+        {
+          "target": 9,
+          "voters": []
+        },
+        {
+          "target": 3,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 2,
+          "voters": []
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            4,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "target": 6,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "vague"
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "defends",
+      "args": [
+        6
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "5 предлагает поделить стол 4:4. Ваш ответ?",
+    "hint": "Восемь игроков после промаха. Шериф 8 вскрылся один, контр-заявок нет. 7 ушёл по его проверке, сегодня 8 назвал чёрным 6. 5 говорит: «Давайте никого не терять, поделим 4:4».",
+    "focusSeats": [
+      6,
+      8,
+      5
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Отказаться и голосовать в 6"
+      },
+      "text": "Шерифская линия одна, проверка свежая."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Поделить 4:4 и всех оставить"
+      },
+      "text": "Ещё одна ночь — ещё одна проверка."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Поделить 6 и 5 и поднять обоих"
+      },
+      "text": "Уходит чёрная проверка и тот, кто её защищал."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Деление решает спор версий, а спора нет. Отрабатываете чёрную проверку."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Вы дарите мафии ночь и выстрел в шерифа, оставляя за столом проверенного чёрного."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "6 уйдёт, но вместе с ним — игрок, против которого есть только одна фраза."
+    }
+  ],
+  "explanation": {
+    "principle": "Не делите стол, если есть более надёжный способ определить линию. Источник: Новик, «Мафия в стиле Дзен», стр. 145–148.",
+    "calculation": "Если 8 настоящий, 7 и 6 чёрные: после вывода 6 остаётся один чёрный на шестерых красных. Исключение: если у 8 появляется контр-шериф со своей версией, линия становится спорной и деление снова имеет цель.",
+    "typicalMistake": "Считать сохранение игроков ценным всегда. Сохранять проверенного чёрного незачем."
+  }
+}

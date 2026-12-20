@@ -1,0 +1,410 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-math-win-013",
+  "version": 1,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 1,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 5,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "killed"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "killed"
+    },
+    {
+      "n": 4,
+      "status": "killed"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "voted"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "killed"
+    }
+  ],
+  "hero": {
+    "seat": 6,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 3
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 3,
+      "seats": [
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 5
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": []
+        },
+        {
+          "target": 9,
+          "voters": []
+        },
+        {
+          "target": 1,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 2,
+          "voters": []
+        },
+        {
+          "target": 10,
+          "voters": [
+            7,
+            8
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            9,
+            10
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            1,
+            2,
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 1
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 8
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            4,
+            6,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            2,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 4
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 10,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 8,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 4,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            2,
+            6,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 4,
+      "seat": 8,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 4,
+      "seat": 10
+    },
+    {
+      "type": "nomination",
+      "day": 5,
+      "by": 2,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 5,
+      "by": 9,
+      "target": 2
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        4
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 2,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 9,
+      "tag": "accuses",
+      "args": [
+        2
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "За столом трое: вы, 2 и 9. Единственный шериф 10 убит ночью и в последнем слове назвал 2 красным. Вы — его прежняя красная проверка.",
+    "focusSeats": [
+      9,
+      2
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 9
+      },
+      "text": "Не проверен. Обвиняет 2."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 2
+      },
+      "text": "Красная проверка шерифа 10. Обвиняет 9."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Двое красных известны: вы и 2. Третий — последний чёрный."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Вы выводите достоверного красного и остаётесь один на один с чёрным."
+    }
+  ],
+  "explanation": {
+    "principle": "На троих двое известных красных — это конец игры: третий чёрный. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Игра продолжается, значит один чёрный за столом. 2 и 6 проверены, остаётся 9. Двух голосов из трёх хватает. Исключение: если бы 2 не был проверен, вы выбирали бы вслепую.",
+    "typicalMistake": "Начать заново сравнивать речи 2 и 9, хотя проверка уже всё решила."
+  },
+  "trueRoles": [
+    {
+      "seat": 9,
+      "role": "don"
+    },
+    {
+      "seat": 5,
+      "role": "mafia"
+    },
+    {
+      "seat": 8,
+      "role": "mafia"
+    },
+    {
+      "seat": 10,
+      "role": "sheriff"
+    }
+  ]
+}

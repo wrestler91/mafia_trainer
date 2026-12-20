@@ -39,6 +39,7 @@
       "title": "Подъём всех",
       "summary": "Голосовать ли «поднять всех» при повторной ничьей",
       "layers": [
+        "expert",
         "calculated"
       ],
       "order": 4
@@ -60,6 +61,7 @@
       "title": "Критический круг",
       "summary": "Голосование, при ошибке в котором чёрные выигрывают",
       "layers": [
+        "expert",
         "calculated"
       ],
       "order": 6
@@ -276,6 +278,120 @@
         "calculated"
       ],
       "order": 4
+    },
+    {
+      "role": "peaceful",
+      "slug": "sheriff-dead",
+      "title": "Шериф погиб",
+      "summary": "Как играть после смерти шерифа с красной проверкой",
+      "layers": [
+        "expert"
+      ],
+      "order": 10
+    },
+    {
+      "role": "peaceful",
+      "slug": "fact-or-version",
+      "title": "Факт или версия",
+      "summary": "Как говорить о цвете выбывшего игрока",
+      "layers": [
+        "expert"
+      ],
+      "order": 11
+    },
+    {
+      "role": "peaceful",
+      "slug": "request-stay",
+      "title": "Просьба оставить",
+      "summary": "Просят не голосовать против них",
+      "layers": [
+        "expert"
+      ],
+      "order": 12
+    },
+    {
+      "role": "peaceful",
+      "slug": "false-claim",
+      "title": "Ложное вскрытие",
+      "summary": "Вскрываться ли шерифом, будучи мирным",
+      "layers": [
+        "expert"
+      ],
+      "order": 13
+    },
+    {
+      "role": "peaceful",
+      "slug": "swap-offer",
+      "title": "Размен «он, потом я»",
+      "summary": "Предлагать и принимать обмен красного на чёрного",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 14
+    },
+    {
+      "role": "peaceful",
+      "slug": "eight-split",
+      "title": "Деление на восьми",
+      "summary": "Соглашаться ли поделить голоса при восьми игроках",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 15
+    },
+    {
+      "role": "peaceful",
+      "slug": "split-nine",
+      "title": "Деление трёх на девяти",
+      "summary": "Кто собирает тройку, в каком порядке и когда делить не нужно",
+      "layers": [
+        "expert"
+      ],
+      "order": 16
+    },
+    {
+      "role": "peaceful",
+      "slug": "split-six",
+      "title": "Двое на шести",
+      "summary": "Кого сравнивать и в каком порядке голосовать на шестерых",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 17
+    },
+    {
+      "role": "peaceful",
+      "slug": "split-four",
+      "title": "Деление двоих на четырёх",
+      "summary": "Подъём двоих на четверых: зачем, кого и как",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 18
+    },
+    {
+      "role": "peaceful",
+      "slug": "math-win",
+      "title": "Математическая победа",
+      "summary": "Кого выводить, чтобы победа была гарантирована",
+      "layers": [
+        "calculated"
+      ],
+      "order": 19
+    },
+    {
+      "role": "sheriff",
+      "slug": "math-win",
+      "title": "Математическая победа",
+      "summary": "Кого проверить ночью, чтобы победа стала гарантированной",
+      "layers": [
+        "calculated"
+      ],
+      "order": 10
     }
   ]
 }

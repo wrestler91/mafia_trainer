@@ -1,0 +1,364 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-split-four-002",
+  "version": 2,
+  "status": "published",
+  "topic": "split-four",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 5,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "killed"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "voted"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 5,
+          "voters": [
+            1,
+            3,
+            4,
+            10
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 3,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 3
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 3,
+          "voters": [
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 3
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 4,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 10,
+      "target": 8
+    },
+    {
+      "type": "vote",
+      "day": 4,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            9,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            1,
+            4,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 4,
+      "seat": 10,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 4,
+      "seat": 8
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 4,
+      "speaker": 8,
+      "tag": "defends",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 9,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как выбрать пару на подъём?",
+    "hint": "За столом 1, 4, 6 и 9. Убитый последней ночью 8 оставил 1 самым красным. 9 дважды голосовал вместе с ушедшими: на 3-й день с 7 и 10 в 3, на 4-й — с 10 в 8.",
+    "focusSeats": [
+      1,
+      9
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "1 называет подозреваемого, тот выбирает противовес"
+      },
+      "text": "1 ставит 9, а 9 говорит, с кем встаёт."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "1 назначает обоих"
+      },
+      "text": "9 и ещё кого-то на усмотрение 1."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "9 решает всё сам"
+      },
+      "text": "И кто подозреваемый, и кто противовес."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Первого выбирает самый красный, второго — сам подозреваемый. Если 9 красный, он может забрать чёрного с собой."
+    },
+    {
+      "key": "B",
+      "grade": "slip",
+      "comment": "Первый выбран верно, но вы теряете версию 9. Он может быть мирным, который нашёл чёрного."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Если 9 чёрный, он назовёт двух красных и выиграет этим же подъёмом."
+    }
+  ],
+  "explanation": {
+    "principle": "Подозреваемого выбирает город или тот, кого последний убитый оставил самым красным; противовес выбирает сам подозреваемый.",
+    "calculation": "Если 9 чёрный, победа наступит при любом противовесе: он уже в паре. Если 9 красный, всё решает его версия — поэтому выбор и отдают ему. Исключение: если противовесом назван проверенный красный, город вправе возразить: такая пара не добавляет шансов.",
+    "typicalMistake": "Не дать слова самому подозрительному: именно его версию город до сих пор не слышал."
+  }
+}

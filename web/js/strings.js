@@ -49,6 +49,9 @@ export const LOG = Object.freeze({
   result: "итог",
   shot: "отстрел",
   miss: "Промах",
+  split: "попил",
+  splitByFirst: "Попились {a} и {b} по просьбе 1-го игрока",
+  splitByTenth: "Попились {a} и {b} по решению 10-го игрока",
   killed: "Убит {seat}",
   left: "Ушёл {seat}",
   removed: "Удалён {seat}",
@@ -56,6 +59,7 @@ export const LOG = Object.freeze({
   speech: "речь {seat}",
   nominationItem: "{target} (выставил {by})",
   ballot: "за {target}: {voters}",
+  noVoters: "—",
 });
 
 export const SEAT_NOTE = Object.freeze({
@@ -78,6 +82,8 @@ export const NOW = Object.freeze({
 
 export const UI = Object.freeze({
   progress: "Спот {i} из {n}",
+  protocolTitle: "Протокол",
+  protocolSpot: "Протокол (спот {n})",
   difficulty: "Сложность",
   critical: "Критический круг",
   you: "Вы: ",

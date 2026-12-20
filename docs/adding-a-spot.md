@@ -13,6 +13,10 @@
    - **`id` не меняется никогда.** Перенос в другую тему = новый спот с новым id; старый возвращается в `draft`.
 8. Новая тема — `content/topics.json`; новый тег речи — `content/tags.json` (только после экспертного ревью, `docs/concept.md` §5.2).
 
+## Правила истории
+
+Попил первого дня, выставления на девятерых, промахи и состав стола — в [`spots/spot_ruls.md`](spots/spot_ruls.md). Прочитайте до того, как писать `publicLog`.
+
 ## Справочник полей
 
 | Блок | Содержание |
@@ -21,7 +25,7 @@
 | `seats` | 10 мест: `n`, `status` (alive/killed/voted/removed), `fouls` (0–4) |
 | `hero` | `seat`, `role` (peaceful/sheriff/mafia/don) |
 | `hiddenKnowledge` | peaceful — пусто; sheriff — `checks` (red/black); mafia — `partners` (мафия + дон); don — `partners` (2 мафии) + `checks` (sheriff/notSheriff) |
-| `publicLog` | события: nomination, vote (ballots со всеми живыми голосами), eliminated, killed, miss, bestMove |
+| `publicLog` | события: split (попил первого дня: `seats` — 1-й и его пара, `decidedBy` — 1 или 10), nomination, vote (ballots со всеми живыми голосами), eliminated, killed, miss, bestMove |
 | `speechTags` | `day`, `speaker`, `tag` из `content/tags.json`, `args` |
 | `question` | `type` (vote/nominate/shoot/check/bestMove/free), `text`, `hint`, `focusSeats` |
 | `options` | 2–5 вариантов `A…E`: `action` (`{type, target}`, `{type: "bestMove", targets}` или `{type: "free", label}`) и `text` |

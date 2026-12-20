@@ -137,6 +137,10 @@ export function renderOptions(view) {
 }
 
 export function renderProtocol(view) {
+  const title = $("log-title");
+  const spotNumber = /(\d+)$/.exec(view.id)?.[1];
+  title.textContent = spotNumber ? format(UI.protocolSpot, { n: Number(spotNumber) }) : UI.protocolTitle;
+  title.title = view.id;
   const root = $("log-scroll");
   const blocks = view.protocol.flatMap((block) => {
     const dl = el("dl", "log");

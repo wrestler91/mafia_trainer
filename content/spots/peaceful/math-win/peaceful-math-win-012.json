@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-math-win-012",
+  "version": 1,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 2,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 4,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "voted"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 3,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        4
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 9
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 9,
+      "seats": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            2
+          ]
+        },
+        {
+          "target": 7,
+          "voters": []
+        },
+        {
+          "target": 5,
+          "voters": [
+            4
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            3,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "target": 3,
+          "voters": []
+        },
+        {
+          "target": 2,
+          "voters": [
+            1,
+            8
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 4,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 10,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            1,
+            3,
+            5,
+            8,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 8
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_red",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_red",
+      "args": [
+        5
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 6,
+      "tag": "accuses",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 1,
+      "tag": "defends",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 6,
+      "tag": "vote_intent",
+      "args": [
+        1
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как решаете спор 1 и 6?",
+    "hint": "За столом 5. Единственный шериф 8 убит ночью, красные проверки 10, 5 и вы живы. 1 и 6 обвиняют друг друга, каждый просит вывести другого.",
+    "focusSeats": [
+      1,
+      6
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Вывести одного, затем второго"
+      },
+      "text": "Спорить, кто прав, не нужно: уходят оба."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Вывести 6 и поверить 1"
+      },
+      "text": "1 помог найти чёрного, значит он красный. Дальше ищете среди 5 и 10."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Вывести 10"
+      },
+      "text": "Он молчит, пока другие спорят."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Проверки оставили ровно два места для чёрных — 1 и 6."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Помощь против партнёра — обычный приём. После 6 неизвестен только 1."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "10 — достоверная красная проверка."
+    }
+  ],
+  "explanation": {
+    "principle": "Не нужно угадывать, кто прав в споре, если оба спорщика в остатке. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Красные: 3, 5 и 10. Чёрные — 1 и 6 либо один из них, если двое чёрных уже ушли; тогда игра закончится раньше. Исключение: если бы один из спорщиков был проверен, спор решался бы сразу.",
+    "typicalMistake": "Награждать игрока доверием за голос против собственного партнёра."
+  },
+  "trueRoles": [
+    {
+      "seat": 1,
+      "role": "don"
+    },
+    {
+      "seat": 6,
+      "role": "mafia"
+    },
+    {
+      "seat": 7,
+      "role": "mafia"
+    },
+    {
+      "seat": 8,
+      "role": "sheriff"
+    }
+  ]
+}

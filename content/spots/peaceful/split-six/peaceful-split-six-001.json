@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-split-six-001",
+  "version": 2,
+  "status": "published",
+  "topic": "split-six",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 4,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "voted"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "voted"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 9
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 9,
+      "seats": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 7
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            1,
+            2,
+            4,
+            10
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            5,
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 7,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 6,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 2,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 5,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            5,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 8,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 2
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 7,
+      "tag": "version",
+      "args": [
+        10,
+        1
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "changed_position"
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как выбрать двух кандидатов?",
+    "hint": "Шесть игроков, чёрных двое, круг критический. 7 — красный по проверке единственного шерифа 2. Самым подозрительным город считает 10.",
+    "focusSeats": [
+      7,
+      10,
+      1
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Выбирает 7, спросив 10, с кем тот хочет стоять"
+      },
+      "text": "Проверенный красный называет двоих и объясняет выбор."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Обоих кандидатов называет 10"
+      },
+      "text": "Пусть подозреваемый сам построит голосование."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Каждый выставляет своего"
+      },
+      "text": "Чем больше кандидатур, тем больше версий."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Состав определяет достоверный красный, а ответ 10 даёт столу дополнительную информацию."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Если 10 чёрный, голосование строит мафия. Его мнение можно спросить, решение отдавать нельзя."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Голоса красных распылятся, и двум чёрным хватит одной чужой руки."
+    }
+  ],
+  "explanation": {
+    "principle": "На шестерых выставляйте только двоих, и выбирает их доверенный красный. Источник: Новик, «Мафия в стиле Дзен», раздел о голосовании на шестерых.",
+    "calculation": "За столом 4 красных и 2 чёрных. Ошибка: 3 на 2, после ночи 2 на 2 — победа чёрных. Исключение: если достоверного красного нет, пару согласуют вслух всем столом, но право выбора всё равно не отдают самому подозрительному. Не путайте с кругом на четверых: там подозреваемый сам выбирает противовес.",
+    "typicalMistake": "Спросить мнение подозреваемого и автоматически его выполнить."
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-critical-round-004",
+  "version": 2,
+  "status": "published",
+  "topic": "critical-round",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "nomination"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "voted"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        3
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 9
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 9,
+      "seats": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            1,
+            2,
+            4,
+            10
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 8,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 10
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "accuses",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 4,
+      "tag": "accuses",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "vague"
+    },
+    {
+      "day": 3,
+      "speaker": 1,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "nominate",
+    "text": "Кого выставляете в свою речь?",
+    "hint": "Критический круг: за столом 7, чёрных трое. Шериф 2 вскрылся один, его контр-заявок не было; в ночь 2 его убили. Красная проверка 2 — игрок 7. 7 уже выставил 10. Ваша версия — 1.",
+    "focusSeats": [
+      10,
+      1,
+      3
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "nominate",
+        "target": 10
+      },
+      "text": "Выставлен 7 (проверенный красный). Не вскрывался, голос и речь сдержанные."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "nominate",
+        "target": 1
+      },
+      "text": "Ваша версия. Говорит размыто, голосов не набирает."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "nominate",
+        "target": 3
+      },
+      "text": "Говорит размыто. Ни заявок, ни обвинений."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "7 — единственная точка опоры, достоверно красная. Вы выставляете того же кандидата и объясняете, что видите в его поведении."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Вторая кандидатура на критике расщепляет красных. Версию про 1 можно озвучить, но выставлять его не нужно."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Третий кандидат без оснований — ещё один путь к расколу."
+    }
+  ],
+  "explanation": {
+    "principle": "Проверенный красный — общая точка опоры: на критике координируйтесь вокруг его решения. Источник: Новик, «Мафия в стиле Дзен», стр. 140–142, 149–150.",
+    "calculation": "За столом семеро: четыре красных и три чёрных. Любой вывод красного на этом круге — поражение. Координация вокруг одного кандидата не даёт мафии использовать разрозненные голоса. Исключение: если у вас есть конкретный факт против выбора проверенного красного (проверка, противоречащая его кандидату, или явная арифметическая ошибка), нужно озвучить его до выставления, а не просто выставить своего.",
+    "typicalMistake": "Подменять командное решение личной догадкой «потому что у меня другое ощущение»."
+  }
+}

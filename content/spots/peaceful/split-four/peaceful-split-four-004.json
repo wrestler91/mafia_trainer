@@ -1,0 +1,379 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-split-four-004",
+  "version": 2,
+  "status": "published",
+  "topic": "split-four",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 5,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "killed"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "voted"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 5,
+          "voters": [
+            1,
+            3,
+            4,
+            10
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 3,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 3
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 3,
+          "voters": [
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 3
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 4,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 10,
+      "target": 8
+    },
+    {
+      "type": "vote",
+      "day": 4,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            9,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            1,
+            4,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 4,
+      "seat": 10,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 4,
+      "seat": 8
+    },
+    {
+      "type": "nomination",
+      "day": 5,
+      "by": 1,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 5,
+      "by": 9,
+      "target": 6
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 4,
+      "speaker": 8,
+      "tag": "defends",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 9,
+      "tag": "accuses",
+      "args": [
+        6
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как распределить руки для деления 2:2?",
+    "hint": "Подозреваемый 9 выставлен первым, его противовес 6 — вторым. Вы и 1 стоите вне пары. Нужно поделить стол так, чтобы чёрный не сломал голосование третьей рукой.",
+    "focusSeats": [
+      9,
+      6
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "В 9 — 6 и 1; в 6 — 9 и вы"
+      },
+      "text": "Каждый из пары голосует в соперника, игроки вне пары расходятся."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "В 9 — вы и 1; в 6 — оставшиеся"
+      },
+      "text": "Оба игрока вне пары голосуют первыми."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Каждый голосует как хочет"
+      },
+      "text": "Два на два сложится само."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Чёрному из пары нечем ломать: его рука против соперника уже учтена в делении."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Если 6 чёрный, он добавит третью руку в 9: красный уйдёт один, и игра проиграна."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Счёт 3:1 выведет одного, и преимущество пары исчезнет."
+    }
+  ],
+  "explanation": {
+    "principle": "Каждый в паре голосует в соперника, двое вне пары расходятся по одному. Регламент: правила ФСМ, п. 4.5.8, 7.11.5.",
+    "calculation": "Если чёрный 6 не поставит руку в 9, его голос уйдёт в последнего, то есть в него самого. Если чёрный 9 поставит руку в себя, он сам и уйдёт. Если чёрный вне пары, в паре двое красных, и расстановка уже не спасает. Исключение: если порядок выставления другой, распределение рук проговаривают заново. После второго деления 2:2 все красные голосуют за подъём, включая стоящего в паре.",
+    "typicalMistake": "Договориться о паре, но не назвать вслух, кто в кого ставит руку."
+  }
+}

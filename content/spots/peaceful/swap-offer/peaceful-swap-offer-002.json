@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-swap-offer-002",
+  "version": 2,
+  "status": "published",
+  "topic": "swap-offer",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "nomination"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "killed"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        9
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": []
+        },
+        {
+          "target": 3,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            1,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 5
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 10
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "accuses",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "vote_intent",
+      "args": [
+        10
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как отвечаете на предложение 7?",
+    "hint": "Критический круг: 7 за столом, чёрных трое. 7: «Выводим 10. Если он красный — на следующем круге выводите меня». У вас нет доказательств, что 10 чёрный.",
+    "focusSeats": [
+      10,
+      7
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Отказаться от размена"
+      },
+      "text": "Говорите, что обмен не работает, и просите 7 привести игровые основания против 10."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Согласиться и голосовать в 10"
+      },
+      "text": "Принимаете размен и голосуете в 10."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Согласиться при поддержке трёх голосов"
+      },
+      "text": "Принимаете размен, если его поддержат ещё трое."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Размен не успевает состояться: ошибка на этом круге заканчивает игру."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Если 10 красный, остаются трое красных против трёх чёрных — поражение сразу, ещё до ночи."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Поддержка трёх голосов не отменяет арифметики: «следующего круга» может не быть."
+    }
+  ],
+  "explanation": {
+    "principle": "Не принимайте размен красного на чёрного: он невыгоден красным и на критике он просто не успевает состояться. Источник: Новик, «Мафия в стиле Дзен», стр. 19–26.",
+    "calculation": "Семь игроков: четверо красных и трое чёрных. Вывод красного 10 → 3 красных против 3 чёрных: равенство, победа чёрных. «Следующего круга» с выводом 7 просто нет. Исключение: если 10 — проверенный чёрный, размен не нужен вовсе; если 10 не подтверждён, размен лишь делает ошибку необратимой.",
+    "typicalMistake": "Не пересчитывать состав после предполагаемой ошибки и верить, что «потом исправим»."
+  }
+}

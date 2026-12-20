@@ -1,0 +1,378 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "sheriff-math-win-018",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "night",
+    "number": 3,
+    "stage": "night"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "killed"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "voted"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 10,
+    "role": "sheriff"
+  },
+  "hiddenKnowledge": {
+    "checks": [
+      {
+        "night": 1,
+        "seat": 2,
+        "result": "red"
+      },
+      {
+        "night": 2,
+        "seat": 9,
+        "result": "red"
+      }
+    ]
+  },
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        6
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 4
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 4,
+      "seats": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 3
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            1,
+            2,
+            7,
+            10
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 2,
+          "voters": [
+            3,
+            6
+          ]
+        },
+        {
+          "target": 10,
+          "voters": []
+        },
+        {
+          "target": 5,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 3,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 6,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 9
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            1,
+            2,
+            3,
+            8,
+            10
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 7,
+      "how": "voted"
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "check_black",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "check_red",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "accuses",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "accuses",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "check",
+    "text": "Кого проверяете этой ночью?",
+    "hint": "Ночью за столом 6. Лжешериф 5 дал чёрную проверку на 9, но 9 убила мафия. Ваши красные — 2 и убитый 9. 1 весь стол принимает красным (условие спота). Не проверены 3 и 8. Завтра вас могут убить, но проверку этой ночи вы успеете назвать в последнем слове.",
+    "focusSeats": [
+      3,
+      4,
+      8
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "check",
+        "target": 3
+      },
+      "text": "Не проверен. Спорит с общим красным 1."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "check",
+        "target": 5
+      },
+      "text": "Ваш соперник, опровергнутый лжешериф."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "check",
+        "target": 1
+      },
+      "text": "Красный для всего стола."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Проверка 3 закрывает пару 3 и 8 при любом цвете."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Он уже закрыт: 9 убит мафией."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "1 уже в счёте красных, остаток не изменится."
+    }
+  ],
+  "explanation": {
+    "principle": "Лжешериф закрыт — ищите в остатке, а не в уже известных цветах. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Известны красные 1 и 2 и чёрный 5. На шести не больше двух чёрных, значит в паре 3 и 8 чёрный максимум один. Красный 3: на пяти известны 1, 2 и 3, в остатке 5 и 8. Чёрный 3: чёрные — 5 и 3. Проверка 8 равноценна. Исключение: если цвет 1 не общий, неизвестных трое, и гарантии нет.",
+    "typicalMistake": "Ловить соперника повторно, когда ночной выстрел уже всё доказал."
+  },
+  "trueRoles": [
+    {
+      "seat": 5,
+      "role": "don"
+    },
+    {
+      "seat": 3,
+      "role": "mafia"
+    },
+    {
+      "seat": 6,
+      "role": "mafia"
+    },
+    {
+      "seat": 10,
+      "role": "sheriff"
+    }
+  ]
+}

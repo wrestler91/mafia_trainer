@@ -43,3 +43,6 @@
 .topic__spot { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
 .topic__spot a { color: var(--blue); }
 .topic__spot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* Страницы-колонки (выбор, библиотека) скроллятся как обычно; лок высоты нужен только тренажёру */
+.app:has(> .page) { height: auto; overflow: visible; }

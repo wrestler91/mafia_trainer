@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-request-stay-002",
+  "version": 2,
+  "status": "published",
+  "topic": "request-stay",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 2,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        8
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 10
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        5
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "aggressive"
+    },
+    {
+      "day": 2,
+      "speaker": 6,
+      "tag": "defends",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "За столом 9. 3 вскрылся шерифом единственным, назвал красного 5 и просит оставить его в игре, чтобы продолжить проверки. 8 агрессивно требует вывести 3.",
+    "focusSeats": [
+      3,
+      8,
+      10
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 8
+      },
+      "text": "Выставлен 6. Нападает на шерифа 3, агрессивен."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 3
+      },
+      "text": "Шериф-единственный, красная проверка 5. Выставлен 8."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 10
+      },
+      "text": "Выставлен 1. Заявленных голосов нет."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Просьба подкреплена конкретной ролью и проверкой без контр-заявок. Давление на шерифа — аргумент против давящего."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Сняли бы шерифа: источник проверок исчезает, а единственная заявка остаётся без проверки."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Уходите от решения: кандидатура без оснований и без связи с вскрытием."
+    }
+  ],
+  "explanation": {
+    "principle": "Оцените основания просьбы: если она подкреплена достоверной ролью, выгода от сохранения игрока велика. Источник: Новик, «Мафия в стиле Дзен», стр. 19–26.",
+    "calculation": "Шериф жив — город получает ещё одну проверку ночью. Исключение: если против 3 появится контр-шериф или противоречащая проверка, просьба перестаёт быть достоверной, и шериф превращается в спорный кандидат (тема «Два шерифа»).",
+    "typicalMistake": "Решать по принципу «все просьбы равны»: просьба шерифа и просьба «белого» игрока весят по-разному."
+  }
+}

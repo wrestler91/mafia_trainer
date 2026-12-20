@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-eight-split-002",
+  "version": 2,
+  "status": "published",
+  "topic": "eight-split",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "nomination"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        9
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 9
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 4,
+          "voters": [
+            3,
+            8
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 8,
+          "voters": []
+        },
+        {
+          "target": 6,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            1,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 5,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 6,
+      "target": 3
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        5
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        10
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как отвечаете на предложение поделить голоса?",
+    "hint": "Восемь игроков после промаха. 6 выставил шерифа 3 (единственный, красные проверки 5 и 10). 5 предлагает: «делим голоса между 1 и 7, 3 не трогаем — пусть проверит ещё; после деления разберём, кто как вёл себя». Регламент допускает деление на восьми.",
+    "focusSeats": [
+      1,
+      7,
+      3
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Согласиться и зафиксировать цель"
+      },
+      "text": "Принимаете деление, проговариваете цель: сохранить шерифа 3 и посмотреть реакцию 1 и 7."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Отказаться принципиально"
+      },
+      "text": "Не принимаете деление в любом случае и голосуете по своей версии."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Согласиться, не называя цели"
+      },
+      "text": "Принимаете предложение и молчите о причинах."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "У деления ясная цель: шериф остаётся в игре, а стол получает информацию о 1 и 7."
+    },
+    {
+      "key": "B",
+      "grade": "slip",
+      "comment": "Уходите от решения, которое сохраняет единственного шерифа и даёт информацию."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Деление без проговорённой цели снова превращается в произвольное: мафия получит инициативу."
+    }
+  ],
+  "explanation": {
+    "principle": "У деления должна быть конкретная игровая цель: сохранить нужных игроков и получить информацию. Источник: Новик, «Мафия в стиле Дзен», стр. 145–148.",
+    "calculation": "Здесь есть и то, и другое: шериф остаётся, а реакция 1 и 7 на деление информативна. Исключение: если регламент турнира запрещает деление на восьми, предложение нельзя принимать, как бы полезно оно ни выглядело. Это ситуационная рекомендация, а не универсальное правило.",
+    "typicalMistake": "Принимать любое деление «ради красной роли», не проверив, что оно допускается регламентом."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-false-claim-002",
+  "version": 2,
+  "status": "published",
+  "topic": "false-claim",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 2,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 5
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "check_black",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 6,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как поддерживаете 3?",
+    "hint": "Шериф 3 вскрылся единственным, назвал 6 чёрным. 6 нападает на 3, но не вскрывается шерифом. Вы мирный и убеждены, что 3 прав.",
+    "focusSeats": [
+      3,
+      6
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Подкрепить аргументами"
+      },
+      "text": "Не вскрываетесь. Разбираете речь 6: он нападает на шерифа, но своей версии не даёт. Это совпадает с проверкой 3."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Вскрыться вторым шерифом"
+      },
+      "text": "Объявляете себя шерифом и «подтверждаете» проверку 3."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Усомниться в 3"
+      },
+      "text": "Говорите, что проверке 3 доверять нельзя, без оснований."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Поддерживаете настоящую линию через факты, не создавая второй заявки."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Появится спор двух шерифов: один из них — вы. Красные разделятся, мафия вычислит настоящего."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Бессмысленно подрываете единственную достоверную информацию."
+    }
+  ],
+  "explanation": {
+    "principle": "Тактическое прикрытие шерифа оправдано, только если оно имеет понятную цель и повышает шансы красных. Источник: Новик, «Мафия в стиле Дзен», разделы о шерифской линии.",
+    "calculation": "Подтверждение второй «проверкой» не усиливает шерифа, а ослабляет: теперь два заявленных шерифа. Любое ложное вскрытие мирного требует заранее понятной стратегии, и у вас её нет. Исключение: прикрывать шерифа от выстрела нужно через логику и голоса, а не через вскрытие.",
+    "typicalMistake": "Думать, что «я шериф» делает слова 3 надёжнее."
+  }
+}

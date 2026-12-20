@@ -4,7 +4,7 @@ import { toAnalysis, toPublicSpot, analysisFileName } from "../../scripts/lib/sp
 const read = (rel) => JSON.parse(fs.readFileSync(new URL(`../../content/${rel}`, import.meta.url), "utf8"));
 
 export function loadDemoSpot() {
-  return read("spots/peaceful/popil-3/peaceful-popil-3-001.json");
+  return JSON.parse(fs.readFileSync(new URL("../fixtures/demo-spot.json", import.meta.url), "utf8"));
 }
 
 export function loadContext() {

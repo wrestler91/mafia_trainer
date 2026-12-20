@@ -31,9 +31,15 @@ function nominationRow(events) {
 
 function voteRow(event) {
   const text = event.ballots
-    .map((b) => format(LOG.ballot, { target: b.target, voters: b.voters.join(ITEM_JOIN) }))
+    .map((b) => format(LOG.ballot, { target: b.target, voters: b.voters.join(ITEM_JOIN) || LOG.noVoters }))
     .join(BALLOT_JOIN);
   return row(LOG.voted, text);
+}
+
+// Попил первого дня: стол дважды поделился 5:5, оба остались, поэтому голоса не показываем
+function splitRow({ seats: [a, b], decidedBy }) {
+  const template = decidedBy === 1 ? LOG.splitByFirst : LOG.splitByTenth;
+  return row(LOG.split, format(template, { a, b }), true);
 }
 
 function eliminationRow(event) {
@@ -45,6 +51,7 @@ function dayBlock(spot, day) {
   const events = spot.publicLog.filter((e) => e.day === day);
   const rows = [
     ...speechRows(spot, day),
+    ...events.filter((e) => e.type === "split").map(splitRow),
     ...nominationRow(events.filter((e) => e.type === "nomination")),
     ...events.filter((e) => e.type === "vote").map(voteRow),
     ...events.filter((e) => e.type === "eliminated").map(eliminationRow),

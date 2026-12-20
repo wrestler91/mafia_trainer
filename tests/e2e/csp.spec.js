@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const PAGES = ["/", "/library", "/trainer?spot=peaceful-popil-3-001"];
+const PAGES = ["/", "/library", "/trainer?spot=peaceful-critical-round-003"];
 
 for (const url of PAGES) {
   test(`no CSP violations or external requests on ${url}`, async ({ page }) => {

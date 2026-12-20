@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-fact-or-version-002",
+  "version": 1,
+  "status": "published",
+  "topic": "fact-or-version",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "killed"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        8
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 8
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 9,
+          "voters": [
+            3,
+            4,
+            5,
+            7,
+            8
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": []
+        },
+        {
+          "target": 6,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 5
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "check_black",
+      "args": [
+        9
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Что говорите о выбывшем 9?",
+    "hint": "Семь игроков. 9 вышел по голосам; шериф 5 вскрылся один и назвал 9 чёрным по проверке, а ночью был убит. Контр-заявок не было.",
+    "focusSeats": [
+      9
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Назвать 9 проверенным чёрным"
+      },
+      "text": "«9 — чёрный по проверке шерифа 5, чёрных осталось двое, красных пятеро»."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Говорить «это всего лишь версия»"
+      },
+      "text": "«Мы не знаем цвета 9, возможно, чёрных ещё трое»."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Объявить 9 красным"
+      },
+      "text": "«9 был красным, шерифа 5 подставили»."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Единственная заявка шерифа, никем не оспорена, шериф убит — это достоверная информация, а не догадка."
+    },
+    {
+      "key": "B",
+      "grade": "slip",
+      "comment": "Неоправданная осторожность: вы выбрасываете достоверные данные и занижаете число красных."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Идёте против единственной проверки без оснований."
+    }
+  ],
+  "explanation": {
+    "principle": "Различайте установленный цвет и версию: если цвет подтверждён, его можно называть фактом. Источник: Новик, «Мафия в стиле Дзен», стр. 19–26, 164–165.",
+    "calculation": "Вскрылся один шериф, его проверка — 9 чёрный, 9 вышел, шериф убит. Чёрных осталось двое, красных пятеро — круг не критический. Исключение: если бы у 5 был контр-шериф, цвет 9 оставался бы спорным; тогда говорить «проверенный чёрный» нельзя.",
+    "typicalMistake": "Подменять «достоверно» на «вероятно» и теряться в формулировках — информация не работает на красных."
+  }
+}

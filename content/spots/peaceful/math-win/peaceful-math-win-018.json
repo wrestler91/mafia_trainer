@@ -1,0 +1,463 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-math-win-018",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 5,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "killed"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "voted"
+    },
+    {
+      "n": 4,
+      "status": "killed"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "voted"
+    }
+  ],
+  "hero": {
+    "seat": 2,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 1
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 1,
+      "seats": [
+        3,
+        9,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 4
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            2,
+            4,
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "target": 2,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 3,
+          "voters": []
+        },
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 4,
+          "voters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 10,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 6,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 7
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 3,
+          "voters": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 3,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 4
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 9,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 7,
+      "target": 9
+    },
+    {
+      "type": "vote",
+      "day": 4,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            2,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 4,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 4,
+      "seat": 8
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "check_black",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 9,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 9,
+      "tag": "check_black",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 5,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 5,
+      "speaker": 9,
+      "tag": "accuses",
+      "args": [
+        5
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как закончить игру?",
+    "hint": "За столом 4: вы, 6 и оба шерифа — 5 и 9. Оба называли 10 чёрным, его вывели. Вас и 6 оба шерифа дали красными. Регламент разрешает деление 2 на 4 и подъём обоих.",
+    "focusSeats": [
+      5,
+      9
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Поделить голоса и поднять 5 и 9"
+      },
+      "text": "Уходят оба шерифа, остаётесь вы и 6."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Выбрать и вывести 9"
+      },
+      "text": "Версия 5 кажется вам сильнее."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Выбрать и вывести 5"
+      },
+      "text": "Версия 9 кажется вам сильнее."
+    },
+    {
+      "key": "D",
+      "action": {
+        "type": "free",
+        "label": "Оставить всех до утра"
+      },
+      "text": "Ночь покажет, кто из шерифов настоящий."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Один из шерифов — последний чёрный. Подъём выигрывает при любой версии."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Возможно, вы угадаете. Но мат не требует угадывать."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Та же угадайка: ошибка заканчивает игру после ночи."
+    },
+    {
+      "key": "D",
+      "grade": "blunder",
+      "comment": "Мафия убьёт вас или 6, и выбирать между шерифами останется один красный."
+    }
+  ],
+  "explanation": {
+    "principle": "Если обе версии сходятся на том, что последний чёрный — один из шерифов, поднимайте обоих. Регламент: правила ФСМ, п. 7.11.5.",
+    "calculation": "На четверых может быть только один чёрный: при двух игра уже закончена. Один из шерифов лжёт, значит вы и 6 красные. Вы голосуете в 5, 6 — в 9, шерифы — друг в друга: 2:2. Если шериф голосует иначе, он топит себя. Затем за подъём хватает трёх красных голосов. Исключение: такая пара нужна только при закрытом составе; случайную пару поднимать нельзя.",
+    "typicalMistake": "Жалеть настоящего шерифа. После его ухода красные побеждают сразу."
+  },
+  "trueRoles": [
+    {
+      "seat": 9,
+      "role": "don"
+    },
+    {
+      "seat": 3,
+      "role": "mafia"
+    },
+    {
+      "seat": 10,
+      "role": "mafia"
+    },
+    {
+      "seat": 5,
+      "role": "sheriff"
+    }
+  ]
+}

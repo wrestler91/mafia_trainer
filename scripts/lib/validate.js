@@ -1,5 +1,5 @@
 import { formatAjvErrors } from "./schema.js";
-import { checkSpotIntegrity, checkUniqueIds } from "./integrity.js";
+import { checkFirstDay, checkSpotIntegrity, checkUniqueIds } from "./integrity.js";
 
 const withFile = (file, issues) => issues.map((i) => ({ file, ...i }));
 
@@ -42,7 +42,8 @@ export function validateContent(content, validators) {
     if (!validators.spot(spot.data)) {
       errors.push(...withFile(spot.relPath, formatAjvErrors(validators.spot.errors)));
     } else if (refs.topicsOk && refs.tagsOk) {
-      errors.push(...withFile(spot.relPath, checkSpotIntegrity(spot.data, { ...ctx, relPath: spot.relPath })));
+      const issues = [...checkSpotIntegrity(spot.data, { ...ctx, relPath: spot.relPath }), ...checkFirstDay(spot.data)];
+      errors.push(...withFile(spot.relPath, issues));
     }
   }
   errors.push(...checkUniqueIds(content.spots.filter((s) => s.data?.id)));

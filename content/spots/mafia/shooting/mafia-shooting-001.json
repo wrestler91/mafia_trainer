@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "mafia-shooting-001",
+  "version": 1,
+  "status": "draft",
+  "topic": "shooting",
+  "difficulty": 1,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "ai-gen",
+  "phase": {
+    "period": "night",
+    "number": 3,
+    "stage": "night"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "killed"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 6,
+    "role": "mafia"
+  },
+  "hiddenKnowledge": {
+    "partners": [
+      {
+        "seat": 7,
+        "role": "mafia"
+      },
+      {
+        "seat": 10,
+        "role": "don"
+      }
+    ]
+  },
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        2
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 4
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 4,
+      "seats": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 6,
+          "voters": []
+        },
+        {
+          "target": 8,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            2,
+            3,
+            5,
+            8
+          ]
+        },
+        {
+          "target": 2,
+          "voters": [
+            6,
+            9
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 1,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 9,
+      "target": 1
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 9,
+          "voters": [
+            1,
+            3,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 9,
+      "how": "voted"
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "accuses",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "vague"
+    },
+    {
+      "day": 3,
+      "speaker": 1,
+      "tag": "defends",
+      "args": [
+        3
+      ]
+    }
+  ],
+  "question": {
+    "type": "shoot",
+    "text": "Кого стреляете этой ночью?",
+    "hint": "Ночью за столом 6. Шериф 5 вскрылся и назвал красными 2 и 8. По договорке стреляете 5. Дон 10 жив, второй мафии нет.",
+    "focusSeats": [
+      1,
+      3,
+      5
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "shoot",
+        "target": 1
+      },
+      "text": "Стреляю в игрока 1"
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "shoot",
+        "target": 8
+      },
+      "text": "Стреляю в игрока 8"
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "shoot",
+        "target": 3
+      },
+      "text": "Стреляю в игрока 3"
+    },
+    {
+      "key": "D",
+      "action": {
+        "type": "shoot",
+        "target": 5
+      },
+      "text": "Стреляю в игрока 5"
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "slip",
+      "comment": "Игрок 1 обвиняет Дона 10 и мешает мафии. Но Шериф 5 остаётся жив и продолжает проверки против 6 и 10. Убрать неудобного игрока без Шерифа слабее, чем убрать самого Шерифа."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Выстрел в 8 оставляет Шерифа 5 живым. Он и так назвал 8 красным, а 8 уже обвиняет 6. Убрав 8, вы не лишаете красных ведущего игрока. Шериф 5 при этом может следующей ночью проверить 6 или 10 и вскрыть чёрных."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Игрок 3 обвиняет 6 и защищает 5, но он обычный красный. Шериф 5 остаётся жив, его проверки продолжаются, а мафия теряет темп. Выстрел не решает главной задачи ночи."
+    },
+    {
+      "key": "D",
+      "grade": "best",
+      "comment": "Шериф 5 вскрылся, обвиняет 6 и ведёт стол. Чёрных живых только двое (6 и 10), и мафия 7 уже выбыла, поэтому 5 с высокой вероятностью настоящий Шериф. Выстрел в 5 по договорке убирает единственного источника проверок до того, как он проверит 6 или 10. Дальше за столом пятеро: три красных против двух чёрных, а Дон 10 не раскрыт."
+    }
+  ],
+  "explanation": {
+    "principle": "Вскрывшегося Шерифа, который обвиняет вас, убирают первым: он единственный источник достоверной информации у красных.",
+    "calculation": "Живы 1, 3, 5, 6, 8, 10: четыре красных и двое чёрных (6, 10). После выстрела в 5 останется пятеро: 3 красных и 2 чёрных. Красные ещё имеют перевес, но без Шерифа и проверок мафии легче добиться равенства.",
+    "typicalMistake": "Хочется убрать активного обвинителя (3, 8 или 1) или игрока, которого Шериф назвал красным. Тогда Шериф остаётся жив и следующей ночью может проверить 6 или 10."
+  },
+  "trueRoles": [
+    {
+      "seat": 10,
+      "role": "don"
+    },
+    {
+      "seat": 6,
+      "role": "mafia"
+    },
+    {
+      "seat": 7,
+      "role": "mafia"
+    },
+    {
+      "seat": 5,
+      "role": "sheriff"
+    }
+  ]
+}

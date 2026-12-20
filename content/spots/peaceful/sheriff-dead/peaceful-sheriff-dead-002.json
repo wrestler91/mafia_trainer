@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-sheriff-dead-002",
+  "version": 2,
+  "status": "published",
+  "topic": "sheriff-dead",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 8
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 8,
+      "seats": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 5,
+          "voters": [
+            1,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 10,
+          "voters": []
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            10
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 1
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "check_black",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 6,
+      "tag": "vote_intent",
+      "args": [
+        10
+      ]
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "Критический круг: за столом 7, чёрных трое. Шериф 2 вскрылся один на втором дне, назвал красного 7 и был убит ночью. Сегодня 6 впервые вскрывается шерифом и называет чёрным 10.",
+    "focusSeats": [
+      6,
+      10,
+      1
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 6
+      },
+      "text": "Вскрылся шерифом после смерти настоящего шерифа. Называет чёрным 10. Выставлен 1."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 10
+      },
+      "text": "Назван «чёрным» 6 по новой проверке. Выставлен 6."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 1
+      },
+      "text": "Выставлен 7. Говорит размыто, оснований не назвал."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Новая «проверка» после смерти единственного вскрывшегося шерифа — классический ход мафии. Опираетесь на красную проверку 7, а не на новые заявки."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Следуете за ложной версией и отдаёте красного. На критике — прямое поражение."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Кандидат без оснований, расщепляет красных и не решает вопрос о новой заявке."
+    }
+  ],
+  "explanation": {
+    "principle": "После смерти Шерифа не играйте так, будто проверки продолжаются: любая новая «проверка» — повод для вопросов, а не источник истины. Источник: Новик, «Мафия в стиле Дзен», стр. 135–139.",
+    "calculation": "Мафия может жертвовать своими и продавать версии, пока у города нет шерифа. Единственный достоверный факт — красный 7. Исключение: если шериф 2 в первый же день получил контр-заявку и спор не разрешён, то поздняя заявка 6 могла быть настоящей — здесь контр-заявок не было.",
+    "typicalMistake": "Верить новому «шерифу» только потому, что у стола «закончились версии»."
+  }
+}

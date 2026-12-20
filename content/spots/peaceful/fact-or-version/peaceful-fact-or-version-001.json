@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-fact-or-version-001",
+  "version": 1,
+  "status": "published",
+  "topic": "fact-or-version",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        9
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 9,
+          "voters": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "target": 3,
+          "voters": []
+        },
+        {
+          "target": 7,
+          "voters": []
+        },
+        {
+          "target": 5,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 8
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 9,
+      "tag": "defends",
+      "args": [
+        5
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "version",
+      "args": [
+        9,
+        6
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Что говорите о выбывшем 9?",
+    "hint": "Семь игроков. 9 вышел по голосам, шериф его не проверял. Стол уже говорит так, будто мафия потеряла одного игрока.",
+    "focusSeats": [
+      9
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Разделить факт и версию"
+      },
+      "text": "«Я считаю 9 чёрным — это версия. Проверки у нас нет, поэтому чёрных может остаться трое, и играем осторожно, как на критике»."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Объявить 9 чёрным"
+      },
+      "text": "«9 был чёрным, значит у них осталось двое, играем в обычном режиме»."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Объявить 9 красным"
+      },
+      "text": "«9 был красным — значит чёрных трое»."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Сохраняете честную неопределённость: цвет 9 не установлен, значит близость критики неизвестна."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Предположение выдано за факт. Если 9 был красным, чёрных трое и следующий круг уже критический."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Тоже факт без основания. Верная формулировка — версия, а не вывод."
+    }
+  ],
+  "explanation": {
+    "principle": "Не выдавайте предположение о цвете непроверенного выбывшего за факт: «я считаю его чёрным» — версия, «он проверенный чёрный» — информация. Источник: Новик, «Мафия в стиле Дзен», стр. 19–26, 164–165.",
+    "calculation": "Если 9 красный, за столом семеро: четыре красных и трое чёрных, следующий круг критический (ошибка = поражение). Если 9 чёрный — пятеро красных и двое чёрных. Ошибочная уверенность смещает оценку и подталкивает к слишком рискованному решению. Исключение: проверенный чёрный, подтверждённый шерифом, — это факт; см. следующий спот.",
+    "typicalMistake": "Считать вывод по голосам «зачётным»: на голосовании выходят и красные."
+  }
+}

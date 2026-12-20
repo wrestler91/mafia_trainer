@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const SPOT_URL = "/trainer?spot=peaceful-popil-3-001";
+const SPOT_URL = "/trainer?spot=peaceful-critical-round-003";
 
 test("spot screen renders, answers and records history", async ({ page }) => {
   const analysisRequests = [];
@@ -9,9 +9,9 @@ test("spot screen renders, answers and records history", async ({ page }) => {
 
   await expect(page.locator(".pos")).toHaveCount(10);
   await expect(page.locator(".option")).toHaveCount(3);
-  await expect(page.locator(".option__head").nth(0)).toContainText("Голосовать в 9");
+  await expect(page.locator(".option__head").nth(0)).toContainText("Голосовать в 3");
   await expect(page.locator(".option__head").nth(1)).toContainText("Голосовать в 6");
-  await expect(page.locator(".option__head").nth(2)).toContainText("Голосовать в 3");
+  await expect(page.locator(".option__head").nth(2)).toContainText("Голосовать в 10");
   await expect(page.locator("#q-title")).toHaveText("В кого голосуете?");
   expect(analysisRequests).toHaveLength(0);
 
@@ -23,7 +23,7 @@ test("spot screen renders, answers and records history", async ({ page }) => {
   await expect(page.locator("#disclaimer")).toBeVisible();
 
   const history = await page.evaluate(() => localStorage.getItem("mafia-trainer:history"));
-  expect(history).toContain("peaceful-popil-3-001");
+  expect(history).toContain("peaceful-critical-round-003");
 });
 
 test("unknown spot shows a load error", async ({ page }) => {
@@ -32,7 +32,7 @@ test("unknown spot shows a load error", async ({ page }) => {
 });
 
 test("missing spot in a session offers a skip link", async ({ page }) => {
-  await page.goto("/trainer?s=unknown,peaceful-popil-3-001&i=0");
+  await page.goto("/trainer?s=unknown,peaceful-critical-round-003&i=0");
   await expect(page.locator("#load-error")).toBeVisible();
   await expect(page.locator("#skip")).toBeVisible();
   await expect(page.locator("#skip")).toHaveAttribute("href", /i=1$/);

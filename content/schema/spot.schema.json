@@ -231,6 +231,39 @@
             "required": [
               "type",
               "day",
+              "seats",
+              "decidedBy"
+            ],
+            "properties": {
+              "type": {
+                "const": "split"
+              },
+              "day": {
+                "const": 1
+              },
+              "seats": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/$defs/seatNo"
+                }
+              },
+              "decidedBy": {
+                "enum": [
+                  1,
+                  10
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "day",
               "by",
               "target"
             ],

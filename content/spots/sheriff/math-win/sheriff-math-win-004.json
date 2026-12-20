@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "sheriff-math-win-004",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "night",
+    "number": 1,
+    "stage": "night"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 1,
+    "role": "sheriff"
+  },
+  "hiddenKnowledge": {
+    "checks": []
+  },
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 10
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 1,
+      "speaker": 4,
+      "tag": "vague"
+    },
+    {
+      "day": 1,
+      "speaker": 5,
+      "tag": "accuses",
+      "args": [
+        6
+      ]
+    },
+    {
+      "day": 1,
+      "speaker": 9,
+      "tag": "accuses",
+      "args": [
+        5
+      ]
+    }
+  ],
+  "question": {
+    "type": "check",
+    "text": "Кого проверяете этой ночью?",
+    "hint": "Первая ночь, за столом 10. Вы ещё не вскрылись. В первый день 10 решил пилить вас с 7, оба остались. 3, 6, 8 и 9 весь стол принимает красными (условие спота). Этой ночью вас могут убить, но роль и проверку вы успеете назвать в последнем слове.",
+    "focusSeats": [
+      2,
+      4,
+      5,
+      7,
+      10
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "check",
+        "target": 4
+      },
+      "text": "Не проверен, говорит размыто."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "check",
+        "target": 8
+      },
+      "text": "Красный для всего стола."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "check",
+        "target": 6
+      },
+      "text": "Красный для всего стола. Его обвинял 5."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Красный 4 станет пятым известным красным на девяти."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Известных красных не прибавится: после вас их останется четверо."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "6 уже в счёте красных. Нападение 5 говорит о 5, а не о 6."
+    }
+  ],
+  "explanation": {
+    "principle": "На девяти нужны пятеро известных красных. Ищите пятого там, где цвет неизвестен. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Без вас известны 3, 6, 8 и 9. Красный 4 даёт пятого: в остатке четверо, из них трое чёрных, и одна ошибка допустима. 2, 5, 7 и 10 как цели равноценны. Исключение: при чёрном результате мата ещё нет, но стол получает верную цель.",
+    "typicalMistake": "Считать себя в пятёрке: если вас убьют, пятого красного не хватит."
+  },
+  "trueRoles": [
+    {
+      "seat": 5,
+      "role": "don"
+    },
+    {
+      "seat": 2,
+      "role": "mafia"
+    },
+    {
+      "seat": 10,
+      "role": "mafia"
+    },
+    {
+      "seat": 1,
+      "role": "sheriff"
+    }
+  ]
+}

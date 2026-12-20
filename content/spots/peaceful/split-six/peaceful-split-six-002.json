@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-split-six-002",
+  "version": 2,
+  "status": "published",
+  "topic": "split-six",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 4,
+    "stage": "nomination"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "voted"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "voted"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 9
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 9,
+      "seats": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 7
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            1,
+            2,
+            4,
+            10
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            5,
+            6
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 7,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 6,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 2,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 5,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 8,
+          "voters": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            5,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 8,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 3,
+      "seat": 2
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 2,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 7,
+      "tag": "version",
+      "args": [
+        10,
+        1
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "changed_position"
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "В каком порядке голосовать 10 и 1?",
+    "hint": "Шесть игроков, чёрных двое. Проверенный красный 7 выбрал двоих: 10 — самый чёрный, 1 — второй по подозрительности.",
+    "focusSeats": [
+      10,
+      1,
+      7
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Первым 10, вторым 1, 7 страхует второго"
+      },
+      "text": "Город сначала ставит руки в главного подозреваемого."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Первым 1, вторым 10"
+      },
+      "text": "Главного подозреваемого оставляем на конец."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Порядок не важен"
+      },
+      "text": "Выставляем как получится."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Сразу видно, кто не поставил руку в 10, и проверенный красный ещё может распорядиться своим голосом."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Чёрные ставят руки в 1 первыми, и одной-двух ошибок красных хватит, чтобы вывести красного."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Голосуют в порядке выставления, и непоставленные руки уходят в последнего. Порядок влияет на результат."
+    }
+  ],
+  "explanation": {
+    "principle": "Первым ставится самый чёрный кандидат, второго страхует проверенный красный. Источник: Новик, «Мафия в стиле Дзен», раздел о голосовании на шестерых. Регламент: правила ФСМ, п. 4.5.4, 4.5.8.",
+    "calculation": "Четырёх красных голосов в 10 достаточно при любых действиях двух чёрных. Исключение: если 7 сомневается и видит, что за 10 рук мало, его голос решает, не уйдёт ли второй кандидат случайно, — поэтому страхует именно проверенный красный, а не любой желающий.",
+    "typicalMistake": "Обсудить, кого выводить, но не договориться, кто страхует и кого."
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "sheriff-math-win-011",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 2,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "night",
+    "number": 4,
+    "stage": "night"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "voted"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "voted"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "voted"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "killed"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 9,
+    "role": "sheriff"
+  },
+  "hiddenKnowledge": {
+    "checks": [
+      {
+        "night": 1,
+        "seat": 3,
+        "result": "red"
+      },
+      {
+        "night": 2,
+        "seat": 7,
+        "result": "red"
+      },
+      {
+        "night": 3,
+        "seat": 1,
+        "result": "black"
+      }
+    ]
+  },
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 8
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 8,
+      "seats": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 7,
+          "voters": [
+            1,
+            2
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            4,
+            5
+          ]
+        },
+        {
+          "target": 10,
+          "voters": []
+        },
+        {
+          "target": 2,
+          "voters": [
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 1,
+          "voters": []
+        },
+        {
+          "target": 6,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 2,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 4,
+      "target": 3
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 4,
+          "voters": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            4,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 3,
+      "seat": 4,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 3
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 10,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 4,
+      "by": 6,
+      "target": 10
+    },
+    {
+      "type": "vote",
+      "day": 4,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            3,
+            5,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "target": 10,
+          "voters": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 4,
+      "seat": 6,
+      "how": "voted"
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 4,
+      "speaker": 9,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 4,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 9,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 9,
+      "tag": "check_black",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 1,
+      "tag": "accuses",
+      "args": [
+        9
+      ]
+    },
+    {
+      "day": 4,
+      "speaker": 5,
+      "tag": "vague"
+    },
+    {
+      "day": 4,
+      "speaker": 10,
+      "tag": "accuses",
+      "args": [
+        6
+      ]
+    }
+  ],
+  "question": {
+    "type": "check",
+    "text": "Кого проверяете этой ночью?",
+    "hint": "Ночью за столом 6. Вы вскрылись, второй версии нет. 3 и 7 — красные проверки, 1 — чёрная, он ещё за столом. 5 и 10 не проверены. Завтра вас могут убить, но проверку этой ночи вы успеете назвать в последнем слове.",
+    "focusSeats": [
+      5,
+      10
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "check",
+        "target": 5
+      },
+      "text": "Не проверен, говорит размыто."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "check",
+        "target": 1
+      },
+      "text": "Ваша чёрная проверка."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "check",
+        "target": 7
+      },
+      "text": "Ваша красная проверка."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Мат при любом цвете 5: вторым неизвестным остаётся только 10."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Цвет 1 известен, а пара 5 и 10 останется открытой."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Повторная проверка не сокращает остаток."
+    }
+  ],
+  "explanation": {
+    "principle": "Проверка в последней неизвестной паре даёт мат независимо от результата. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "На шести не больше двух чёрных. 1 известен, второй — максимум один из пары 5 и 10. Красный 5: на пяти красные 3, 5 и 7, остаток 1 и 10. Чёрный 5: чёрные 1 и 5. Проверка 10 равноценна. Исключение: если бы 1 не был проверен, неизвестных было бы трое.",
+    "typicalMistake": "Радоваться найденному чёрному и забыть о втором."
+  },
+  "trueRoles": [
+    {
+      "seat": 1,
+      "role": "don"
+    },
+    {
+      "seat": 5,
+      "role": "mafia"
+    },
+    {
+      "seat": 2,
+      "role": "mafia"
+    },
+    {
+      "seat": 9,
+      "role": "sheriff"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-eight-split-003",
+  "version": 1,
+  "status": "published",
+  "topic": "eight-split",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "killed"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 10
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 10,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 3,
+          "voters": []
+        },
+        {
+          "target": 2,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            3,
+            7
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 6,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        1
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Кого ставить под первые руки в делении 4:4?",
+    "hint": "Восемь игроков после баланса и промаха. 7 ушёл по чёрной проверке 8. Шерифы 8 и 5 спорят, город не определился. Решено делить 4:4 и никого не терять. Вторым кандидатом будет 6.",
+    "focusSeats": [
+      8,
+      5,
+      3
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "8"
+      },
+      "text": "По его версии 7 был чёрным, чёрных осталось двое."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "5"
+      },
+      "text": "По его версии 8 чёрный, а 7, скорее всего, ушёл красным."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "3"
+      },
+      "text": "Красный по проверке 5."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Для версии 8 круг не критический. Даже если деление сломают и 8 уйдёт настоящим шерифом, игра продолжится."
+    },
+    {
+      "key": "B",
+      "grade": "blunder",
+      "comment": "Для версии 5 круг критический. Если он настоящий, трём чёрным хватит двух чужих рук: 4 на 3, а после ночи 3 на 3."
+    },
+    {
+      "key": "C",
+      "grade": "err",
+      "comment": "Под первые руки попадает игрок, которого страхует критическая версия. Слом снова бьёт по ней."
+    }
+  ],
+  "explanation": {
+    "principle": "Под первые руки нельзя ставить шерифа той версии, для которой круг критический. Источник: Новик, «Мафия в стиле Дзен», стр. 145–148.",
+    "calculation": "Версия 8: чёрные 7 и 5, осталось 6 красных и 2 чёрных; ошибка даёт 5 на 2, после ночи 4 на 2. Версия 5, если 7 ушёл красным: 5 красных и 3 чёрных; ошибка даёт 4 на 3, после ночи 3 на 3 — победа чёрных. Исключение: если 5 уже оказался под первыми руками, голосовать в него нельзя — деление перестраивают.",
+    "typicalMistake": "Выбирать первого кандидата по личному доверию, не посчитав критичность для каждой версии."
+  }
+}

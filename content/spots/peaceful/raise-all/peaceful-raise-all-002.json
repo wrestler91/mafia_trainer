@@ -1,0 +1,372 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-raise-all-002",
+  "version": 1,
+  "status": "published",
+  "topic": "raise-all",
+  "difficulty": 3,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "killed"
+    }
+  ],
+  "hero": {
+    "seat": 9,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 10
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 10,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 9,
+          "voters": [
+            2
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            4
+          ]
+        },
+        {
+          "target": 2,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            3,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "target": 6,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 1,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 9,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 5
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 4,
+          "voters": [
+            1,
+            8
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            3,
+            6
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            4,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 4,
+          "voters": [
+            1,
+            8
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            3,
+            6
+          ]
+        },
+        {
+          "target": 6,
+          "voters": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            4,
+            9
+          ]
+        }
+      ]
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        4
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_black",
+      "args": [
+        6
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Голосуете за подъём четверых?",
+    "hint": "Стол дважды поделился по два голоса: 4, 6, 8 и 5. Судья ставит на голосование подъём всех. 4 внезапно просит «не рисковать и всех оставить».",
+    "focusSeats": [
+      4,
+      6,
+      8,
+      5
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "За подъём"
+      },
+      "text": "Уходят 4, 6, 8 и 5; остаются 1, 2, 3 и 9."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Против подъёма"
+      },
+      "text": "Все остаются, ждём ночи и новых проверок."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "При любой из двух версий уходят минимум двое чёрных, и круг не проигрывается."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Мафия получает выстрел, спор не решён, а красные — штраф −0,3 за два деления без ухода. За попил первого дня этот штраф не дают."
+    }
+  ],
+  "explanation": {
+    "principle": "Если четвёрка собрана из двух версий, доводите план до подъёма: без него деление теряет смысл. Регламент: правила ФСМ, п. 7.11.5; штраф — п. 4.5.14, 7.11.4.",
+    "calculation": "Если шериф 8, чёрные — 7, 4 и 5: четвёрка забирает обоих оставшихся, победа красных сразу. Если шериф 5, чёрные — 8, 6 и ещё один. Когда третий — 4 или уже ушедший 7, победа тоже сразу; иначе остаются трое красных и один чёрный, после ночи — двое на одного. Расчёт верен, пока один из двоих действительно шериф. Исключение: если при голосовании в четвёрку вместо одной из проверок попал случайный игрок, расчёт больше не действует и подъём надо пересматривать.",
+    "typicalMistake": "Испугаться числа «четыре» и оставить всех. Важно не сколько уходит, а сколько среди них чёрных."
+  }
+}

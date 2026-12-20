@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-critical-round-007",
+  "version": 2,
+  "status": "published",
+  "topic": "critical-round",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "voted"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "killed"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 2
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            2
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 5,
+          "voters": [
+            1,
+            4,
+            6,
+            10
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            7
+          ]
+        },
+        {
+          "target": 2,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 5,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 7,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 3
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "check_red",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "accuses",
+      "args": [
+        10
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "accuses",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 1,
+      "tag": "vague"
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "Критический круг: за столом 7, чёрных трое. Шериф 3 вскрылся один и жив: его проверки — 7 красный (ночь 1), 10 красный (ночь 2). 7 (проверенный красный) предлагает голосовать в 10.",
+    "focusSeats": [
+      10,
+      8,
+      3
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 10
+      },
+      "text": "Выставлен 7. Красный по проверке шерифа 3."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 8
+      },
+      "text": "Выставлен шерифом 3. Нападает на шерифа 3, давит на красных."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 3
+      },
+      "text": "Вскрылся шерифом один, красные проверки на 7 и 10. Выставлен 8."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "err",
+      "comment": "Кандидат 7 противоречит известной проверке: 10 — красный по шерифу. Идти за 7 в этом случае нельзя."
+    },
+    {
+      "key": "B",
+      "grade": "best",
+      "comment": "Арифметика: красные — 3, 4 (вы), 7, 10, значит чёрные — 1, 6 и 8. Нападение 8 на шерифа подтверждает выбор."
+    },
+    {
+      "key": "C",
+      "grade": "blunder",
+      "comment": "Голос в шерифа, который проверен ничем не опровергнутым, — прямой подарок мафии."
+    }
+  ],
+  "explanation": {
+    "principle": "Исключение из «поддержи проверенного красного»: если его кандидат противоречит известным фактам, нужны конкретные основания — и здесь они есть. Источник: Новик, «Мафия в стиле Дзен», стр. 140–142, 149–150.",
+    "calculation": "Если шериф 3 настоящий, красные — 3, 4, 7, 10; чёрные — 1, 6 и 8. 7 ошибся, предложив красного. 1 и 6 тоже чёрные, но они не выставлены, а у 8 есть игровое подтверждение: он нападает на шерифа. Исключение из исключения: если шериф 3 фальшивый, картина другая — но контр-заявок нет, и ничто не опровергает его проверки.",
+    "typicalMistake": "Идти за проверенным красным механически, не сверив его кандидата с известными проверками."
+  }
+}

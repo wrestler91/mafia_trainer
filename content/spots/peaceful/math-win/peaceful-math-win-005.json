@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-math-win-005",
+  "version": 2,
+  "status": "published",
+  "topic": "math-win",
+  "difficulty": 2,
+  "layer": "calculated",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 2,
+    "stage": "speeches"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "killed"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 10,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        4
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 1
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 1,
+      "seats": [
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 4,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 5
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 7,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 7,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "vague"
+    },
+    {
+      "day": 2,
+      "speaker": 4,
+      "tag": "accuses",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 6,
+      "tag": "defends",
+      "args": [
+        4
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Как ведёте стол дальше?",
+    "hint": "За столом 9. Единственный шериф 7 жив, красная проверка — 3. Вас, 2 и 5 весь стол принимает красными (условие спота). Неизвестны 4, 6, 8 и 9.",
+    "focusSeats": [
+      4,
+      6,
+      8,
+      9
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Выводить по одному из 4, 6, 8, 9"
+      },
+      "text": "Если первым уйдёт красный, план не меняется."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "Сначала вывести 2"
+      },
+      "text": "«Общий красный» не проверен шерифом — убираете сомнение."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "free",
+        "label": "Никого не выводить"
+      },
+      "text": "Ждёте ещё одну проверку, чтобы не ошибиться."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Одна ошибка заложена в расчёт: на семи остаток станет целиком чёрным."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Вывод известного красного расходует запас и не сужает остаток."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Проверка полезна, но мат уже есть. Пустой круг отдаёт мафии выстрел без потерь."
+    }
+  ],
+  "explanation": {
+    "principle": "Если порог «девять игроков — пять красных» достигнут, переходите от поиска к последовательному выводу остатка. Источник: Новик, «Мафия в стиле Дзен», стр. 202.",
+    "calculation": "Красные: 2, 3, 5, 7 и 10. Остаток — четверо, из них трое чёрных. Худший случай: уходит красный из остатка, ночью убивают известного красного. На семи — четверо красных и трое чёрных, все чёрные известны. Исключение: вторая ошибка уже проигрывает.",
+    "typicalMistake": "Бояться первой ошибки и пропускать голосование, хотя она уже учтена."
+  },
+  "trueRoles": [
+    {
+      "seat": 4,
+      "role": "don"
+    },
+    {
+      "seat": 9,
+      "role": "mafia"
+    },
+    {
+      "seat": 6,
+      "role": "mafia"
+    },
+    {
+      "seat": 7,
+      "role": "sheriff"
+    }
+  ]
+}

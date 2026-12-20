@@ -6,12 +6,13 @@ import path from "node:path";
 import { loadContent } from "../../scripts/lib/load-content.js";
 import { compileValidators } from "../../scripts/lib/schema.js";
 import { validateContent } from "../../scripts/lib/validate.js";
-import { checkSpotIntegrity } from "../../scripts/lib/integrity.js";
+import { checkFirstDay, checkSpotIntegrity } from "../../scripts/lib/integrity.js";
+import { loadDemoSpot } from "../helpers/fixtures.js";
 
 const content = await loadContent();
 const validators = compileValidators();
-const demo = content.spots[0].data;
-const demoPath = content.spots[0].relPath;
+const demo = loadDemoSpot();
+const demoPath = `spots/peaceful/popil-3/${demo.id}.json`;
 const ctx = {
   relPath: demoPath,
   topics: content.topics,
@@ -151,3 +152,34 @@ test("tag template without placeholder is reported", () => {
   const codes = validateContent({ ...content, tags: bad }, validators).map((e) => e.code);
   assert.ok(codes.includes("TAG_TEMPLATE"));
 });
+
+const SPLIT = { type: "split", day: 1, seats: [1, 5], decidedBy: 1 };
+const firstDayCodes = (dayOne, phase = { period: "day", number: 2, stage: "speeches" }) =>
+  checkFirstDay({ phase, publicLog: dayOne }).map((i) => i.code);
+
+test("first day passes with one split of seat 1", () => {
+  assert.deepEqual(firstDayCodes([SPLIT]), []);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, decidedBy: 10 }, { type: "killed", night: 1, seat: 2 }]), []);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, seats: [1, 10] }]), []);
+});
+
+test("first day reports a missing, doubled or wrong split", () => {
+  assert.deepEqual(firstDayCodes([]), ["FIRST_DAY_SPLIT"]);
+  assert.deepEqual(firstDayCodes([SPLIT, SPLIT]), ["FIRST_DAY_SPLIT"]);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, seats: [5, 9] }]), ["FIRST_DAY_SPLIT"]);
+  assert.deepEqual(firstDayCodes([SPLIT, { type: "nomination", day: 1, by: 1, target: 5 }]), ["FIRST_DAY_SPLIT"]);
+});
+
+test("first day still in progress needs no split yet", () => {
+  assert.deepEqual(firstDayCodes([], { period: "day", number: 1, stage: "speeches" }), []);
+  assert.deepEqual(firstDayCodes([], { period: "night", number: 1, stage: "night" }), ["FIRST_DAY_SPLIT"]);
+});
+
+test("schema accepts a split only on day 1 and decided by seat 1 or 10", () => {
+  const valid = (event) => validators.spot(mutated((s) => { s.publicLog.unshift(event); }));
+  assert.equal(valid(SPLIT), true);
+  assert.equal(valid({ ...SPLIT, day: 2 }), false);
+  assert.equal(valid({ ...SPLIT, decidedBy: 4 }), false);
+  assert.equal(valid({ ...SPLIT, seats: [1] }), false);
+});
+

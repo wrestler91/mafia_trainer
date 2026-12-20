@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-eight-split-004",
+  "version": 1,
+  "status": "published",
+  "topic": "eight-split",
+  "difficulty": 3,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "alive"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "alive"
+    },
+    {
+      "n": 7,
+      "status": "voted"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "alive"
+    },
+    {
+      "n": 10,
+      "status": "killed"
+    }
+  ],
+  "hero": {
+    "seat": 4,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        7
+      ],
+      "decidedBy": 1
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 10
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 10,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 2,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 2
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 7
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 1,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 3,
+          "voters": []
+        },
+        {
+          "target": 2,
+          "voters": [
+            5
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            3,
+            7
+          ]
+        },
+        {
+          "target": 7,
+          "voters": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 6,
+          "voters": []
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 7,
+      "how": "voted"
+    },
+    {
+      "type": "miss",
+      "night": 2
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 5,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            2,
+            4,
+            8,
+            9
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            1,
+            3,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "vote",
+      "day": 3,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            2,
+            4,
+            8,
+            9
+          ]
+        },
+        {
+          "target": 8,
+          "voters": [
+            1,
+            3,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 8,
+      "tag": "check_black",
+      "args": [
+        7
+      ]
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "claim_sheriff"
+    },
+    {
+      "day": 2,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 8,
+      "tag": "check_red",
+      "args": [
+        2
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "check_red",
+      "args": [
+        1
+      ]
+    }
+  ],
+  "question": {
+    "type": "free",
+    "text": "Стол дважды поделился 4:4. Голосуете за подъём 8 и 6?",
+    "hint": "Восемь игроков. Целью деления было сохранить всех до ночи. Шерифские линии 8 и 5 по-прежнему не разрешены, чёрных проверок на живых игроков нет.",
+    "focusSeats": [
+      8,
+      6
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "free",
+        "label": "Против подъёма"
+      },
+      "text": "8 и 6 остаются, шерифы получают ещё одну ночь."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "free",
+        "label": "За подъём"
+      },
+      "text": "Уходят и 8, и 6."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Команды не определены. Новая проверка и речи дадут больше, чем подъём двоих без оснований."
+    },
+    {
+      "key": "B",
+      "grade": "slip",
+      "comment": "Правила это допускают (2/8), но против 6 нет ни одной проверки, а 8 может быть настоящим шерифом."
+    }
+  ],
+  "explanation": {
+    "principle": "Деление 4:4 ради сохранения игроков и подъём — разные процедуры. Если команды не определены, игроки за столом ценнее. Источник: Новик, «Мафия в стиле Дзен», стр. 145–148. Регламент: правила ФСМ, п. 4.5.12.3, 7.11.5.",
+    "calculation": "Цена решения: после двух делений без ухода красные получают автоматический штраф −0,3 балла (п. 4.5.14, 7.11.4). Он не влияет на исход партии, но в турнире его надо учитывать. За попил первого дня этот штраф не дают. Мафия ночью тоже сделает ход и может убить одного из шерифов. Исключение: если у обеих версий есть по чёрной проверке на живых игроков, сильнее работает деление 4/8 с подъёмом — тема «Подъём всех».",
+    "typicalMistake": "Поднимать «раз уж поделились», забыв, зачем делились."
+  }
+}

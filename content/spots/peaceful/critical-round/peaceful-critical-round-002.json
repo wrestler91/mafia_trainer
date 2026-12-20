@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../schema/spot.schema.json",
+  "formatVersion": 1,
+  "id": "peaceful-critical-round-002",
+  "version": 2,
+  "status": "published",
+  "topic": "critical-round",
+  "difficulty": 2,
+  "layer": "expert",
+  "ruleset": "fiim",
+  "author": "claude",
+  "criticalRound": true,
+  "phase": {
+    "period": "day",
+    "number": 3,
+    "stage": "vote"
+  },
+  "seats": [
+    {
+      "n": 1,
+      "status": "alive"
+    },
+    {
+      "n": 2,
+      "status": "killed"
+    },
+    {
+      "n": 3,
+      "status": "alive"
+    },
+    {
+      "n": 4,
+      "status": "alive"
+    },
+    {
+      "n": 5,
+      "status": "alive"
+    },
+    {
+      "n": 6,
+      "status": "killed"
+    },
+    {
+      "n": 7,
+      "status": "alive"
+    },
+    {
+      "n": 8,
+      "status": "alive"
+    },
+    {
+      "n": 9,
+      "status": "voted"
+    },
+    {
+      "n": 10,
+      "status": "alive"
+    }
+  ],
+  "hero": {
+    "seat": 7,
+    "role": "peaceful"
+  },
+  "hiddenKnowledge": {},
+  "publicLog": [
+    {
+      "type": "split",
+      "day": 1,
+      "seats": [
+        1,
+        5
+      ],
+      "decidedBy": 10
+    },
+    {
+      "type": "killed",
+      "night": 1,
+      "seat": 2
+    },
+    {
+      "type": "bestMove",
+      "night": 1,
+      "by": 2,
+      "seats": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 3,
+      "target": 6
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 5,
+      "target": 9
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 6,
+      "target": 4
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 7,
+      "target": 5
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 8,
+      "target": 10
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 9,
+      "target": 3
+    },
+    {
+      "type": "nomination",
+      "day": 2,
+      "by": 10,
+      "target": 1
+    },
+    {
+      "type": "vote",
+      "day": 2,
+      "ballots": [
+        {
+          "target": 6,
+          "voters": [
+            3
+          ]
+        },
+        {
+          "target": 9,
+          "voters": [
+            1,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "target": 4,
+          "voters": [
+            6
+          ]
+        },
+        {
+          "target": 5,
+          "voters": []
+        },
+        {
+          "target": 10,
+          "voters": [
+            8
+          ]
+        },
+        {
+          "target": 3,
+          "voters": [
+            9
+          ]
+        },
+        {
+          "target": 1,
+          "voters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "day": 2,
+      "seat": 9,
+      "how": "voted"
+    },
+    {
+      "type": "killed",
+      "night": 2,
+      "seat": 6
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 3,
+      "target": 1
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 10,
+      "target": 8
+    },
+    {
+      "type": "nomination",
+      "day": 3,
+      "by": 8,
+      "target": 5
+    }
+  ],
+  "speechTags": [
+    {
+      "day": 3,
+      "speaker": 3,
+      "tag": "accuses",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 4,
+      "tag": "vote_intent",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "vote_intent",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 7,
+      "tag": "vote_intent",
+      "args": [
+        1
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "accuses",
+      "args": [
+        8
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "aggressive"
+    },
+    {
+      "day": 3,
+      "speaker": 10,
+      "tag": "changed_position"
+    }
+  ],
+  "question": {
+    "type": "vote",
+    "text": "В кого голосуете?",
+    "hint": "Критический круг: за столом 7, чёрных трое. Вы заранее заявили голос в 1. Перед голосованием 10 резко сменил позицию и давит за 8.",
+    "focusSeats": [
+      1,
+      8,
+      5
+    ]
+  },
+  "options": [
+    {
+      "key": "A",
+      "action": {
+        "type": "vote",
+        "target": 1
+      },
+      "text": "Выставлен 3. Заявленные голоса: 3, 4, 5 и ваш."
+    },
+    {
+      "key": "B",
+      "action": {
+        "type": "vote",
+        "target": 8
+      },
+      "text": "Выставлен 10 в последний момент. 10 сменил позицию и агрессивно давит."
+    },
+    {
+      "key": "C",
+      "action": {
+        "type": "vote",
+        "target": 5
+      },
+      "text": "Выставлен 8. Заявленных голосов нет."
+    }
+  ],
+  "evaluation": [
+    {
+      "key": "A",
+      "grade": "best",
+      "comment": "Держите решение. Смена позиции перед самым голосованием — повод насторожиться, а не причина переходить."
+    },
+    {
+      "key": "B",
+      "grade": "err",
+      "comment": "Переход по чужому давлению. Если 10 чёрный, вы сами отдаёте мафии нужный раскол."
+    },
+    {
+      "key": "C",
+      "grade": "slip",
+      "comment": "Голос уходит туда, где поддержки нет, и дробит красных."
+    }
+  ],
+  "explanation": {
+    "principle": "Не меняйте решение в последний момент без веской причины: тот, кто резко меняет линию, чаще работает на раскол. Источник: Новик, «Мафия в стиле Дзен», стр. 140–142, 149–150.",
+    "calculation": "Три заявленных голоса (3, 4, 5) плюс ваш — уже четыре из семи, это большинство. Один красный, перешедший на 8, оставляет у кандидата 1 три голоса, и вместе с тремя чёрными выводит 8. Исключение: «веская причина» — новый факт, которого не было при заявлении голоса (шериф вскрылся, названа проверка). Одно лишь давление и громкость фактом не считаются.",
+    "typicalMistake": "Реагировать на эмоциональную речь последнего оратора и менять голос, не сверившись с собственной версией."
+  }
+}
