@@ -57,3 +57,11 @@ test("a nominee without votes is shown with a dash", () => {
   const rows = buildProtocol(spot).find((b) => b.title === "День 3").rows;
   assert.equal(rows.find((r) => r.label === "голос.").text, "за 9: 1 · за 6: —");
 });
+
+test("lift votes render after the split row", () => {
+  const spot = loadDemoPublicSpot();
+  const split = { type: "split", day: 1, seats: [1, 5], decidedBy: 1, liftVoters: [4, 5, 7] };
+  spot.publicLog = [split, ...spot.publicLog.filter((e) => e.day !== 1)];
+  const rows = buildProtocol(spot).find((b) => b.title === "День 1").rows;
+  assert.deepEqual(rows[1], { label: "подъём", text: "За подъём обоих: 4, 5, 7", isResult: false });
+});

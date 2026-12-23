@@ -255,6 +255,14 @@
                   1,
                   10
                 ]
+              },
+              "liftVoters": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/seatNo"
+                }
               }
             }
           },

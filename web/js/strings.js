@@ -50,6 +50,8 @@ export const LOG = Object.freeze({
   shot: "отстрел",
   miss: "Промах",
   split: "попил",
+  lift: "подъём",
+  liftVotes: "За подъём обоих: {voters}",
   splitByFirst: "Попились {a} и {b} по просьбе 1-го игрока",
   splitByTenth: "Попились {a} и {b} по решению 10-го игрока",
   killed: "Убит {seat}",

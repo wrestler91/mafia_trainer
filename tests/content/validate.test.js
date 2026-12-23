@@ -170,6 +170,25 @@ test("first day reports a missing, doubled or wrong split", () => {
   assert.deepEqual(firstDayCodes([SPLIT, { type: "nomination", day: 1, by: 1, target: 5 }]), ["FIRST_DAY_SPLIT"]);
 });
 
+const SIX = [2, 3, 4, 5, 6, 7];
+const lifted = (seat) => ({ type: "eliminated", day: 1, seat, how: "voted" });
+
+test("first day allows both split seats to be voted out together", () => {
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, liftVoters: SIX }, ...SPLIT.seats.map(lifted)]), []);
+  assert.deepEqual(firstDayCodes([SPLIT, lifted(SPLIT.seats[0])]), ["FIRST_DAY_SPLIT"]);
+  const [a] = SPLIT.seats;
+  assert.deepEqual(firstDayCodes([SPLIT, lifted(a), lifted(a)]), ["FIRST_DAY_SPLIT"]);
+  assert.deepEqual(firstDayCodes([SPLIT, ...SPLIT.seats.map((s) => ({ ...lifted(s), how: "removed" }))]), ["FIRST_DAY_SPLIT"]);
+});
+
+test("lift votes must agree with the outcome: more than half leave, otherwise both stay", () => {
+  const left = SPLIT.seats.map(lifted);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, liftVoters: [4, 5, 7] }]), []);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, liftVoters: SIX }]), ["FIRST_DAY_LIFT"]);
+  assert.deepEqual(firstDayCodes([SPLIT, ...left]), ["FIRST_DAY_LIFT"]);
+  assert.deepEqual(firstDayCodes([{ ...SPLIT, liftVoters: SIX.slice(1) }, ...left]), ["FIRST_DAY_LIFT"]);
+});
+
 test("first day still in progress needs no split yet", () => {
   assert.deepEqual(firstDayCodes([], { period: "day", number: 1, stage: "speeches" }), []);
   assert.deepEqual(firstDayCodes([], { period: "night", number: 1, stage: "night" }), ["FIRST_DAY_SPLIT"]);

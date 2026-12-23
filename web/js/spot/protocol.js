@@ -36,10 +36,14 @@ function voteRow(event) {
   return row(LOG.voted, text);
 }
 
-// Попил первого дня: стол дважды поделился 5:5, оба остались, поэтому голоса не показываем
-function splitRow({ seats: [a, b], decidedBy }) {
+// Попил первого дня: стол дважды поделился 5:5, поэтому голоса не показываем. Уход обоих — события eliminated
+function splitRows({ seats: [a, b], decidedBy, liftVoters }) {
   const template = decidedBy === 1 ? LOG.splitByFirst : LOG.splitByTenth;
-  return row(LOG.split, format(template, { a, b }), true);
+  const split = row(LOG.split, format(template, { a, b }), true);
+  if (!liftVoters) {
+    return [split];
+  }
+  return [split, row(LOG.lift, format(LOG.liftVotes, { voters: liftVoters.join(ITEM_JOIN) }))];
 }
 
 function eliminationRow(event) {
@@ -51,7 +55,7 @@ function dayBlock(spot, day) {
   const events = spot.publicLog.filter((e) => e.day === day);
   const rows = [
     ...speechRows(spot, day),
-    ...events.filter((e) => e.type === "split").map(splitRow),
+    ...events.filter((e) => e.type === "split").flatMap(splitRows),
     ...nominationRow(events.filter((e) => e.type === "nomination")),
     ...events.filter((e) => e.type === "vote").map(voteRow),
     ...events.filter((e) => e.type === "eliminated").map(eliminationRow),

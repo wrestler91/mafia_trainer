@@ -5,6 +5,8 @@ const ALL_SEATS = Array.from({ length: SEAT_COUNT }, (_, i) => i + 1);
 // Порядок внутри дня: выставление → голосование → итог
 const SUB_ORDER = { nomination: 1, vote: 2, split: 2, eliminated: 3 };
 const FIRST_SEAT = 1;
+// Подъём в день 1: пара уходит, только если за это больше половины стола
+const LIFT_MAJORITY = Math.floor(SEAT_COUNT / 2) + 1;
 
 const eventsOf = (spot, type) => spot.publicLog.filter((e) => e.type === type);
 const lastPlayedNight = (spot) => (spot.phase.period === "night" ? spot.phase.number : spot.phase.number - 1);
@@ -296,16 +298,31 @@ export function checkActors(spot) {
   return issues;
 }
 
-// Негласное правило первого дня: 1-й пилится с кем-то (в том числе с 10-м), оба остаются, других событий нет
+// Подъём: после попила стол голосованием выводит обоих из пары
+function liftsPair(split, events) {
+  if (events.length === 0) {
+    return true;
+  }
+  const voted = events.filter((e) => e.type === "eliminated" && e.how === "voted").map((e) => e.seat);
+  return events.length === 2 && voted.length === 2 && split.seats.every((s) => voted.includes(s));
+}
+
+// Негласное правило первого дня: 1-й пилится с кем-то (в том числе с 10-м), оба остаются или оба подняты
 export function checkFirstDay(spot) {
   const { period, number } = spot.phase;
   const events = spot.publicLog.filter((e) => e.day === 1);
   if (period === "day" && number === 1 && events.length === 0) {
     return [];
   }
-  const [split] = events;
-  const ok = events.length === 1 && split.type === "split" && split.seats.includes(FIRST_SEAT);
-  return ok ? [] : [issue("FIRST_DAY_SPLIT", "В день 1 нужно одно событие split: 1-й и ещё один игрок")];
+  const [split, ...rest] = events;
+  const ok = split?.type === "split" && split.seats.includes(FIRST_SEAT) && liftsPair(split, rest);
+  if (!ok) {
+    return [issue("FIRST_DAY_SPLIT", "В день 1 нужен split (1-й и ещё один игрок), после него — ничего или уход обоих")];
+  }
+  const votes = split.liftVoters?.length ?? 0;
+  return (rest.length > 0) === (votes >= LIFT_MAJORITY)
+    ? []
+    : [issue("FIRST_DAY_LIFT", `Пара уходит, только если в liftVoters не меньше ${LIFT_MAJORITY} голосов`)];
 }
 
 export function checkUniqueIds(spots) {
