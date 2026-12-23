@@ -5,8 +5,10 @@ const ALL_SEATS = Array.from({ length: SEAT_COUNT }, (_, i) => i + 1);
 // Порядок внутри дня: выставление → голосование → итог
 const SUB_ORDER = { nomination: 1, vote: 2, split: 2, eliminated: 3 };
 const FIRST_SEAT = 1;
+// Больше половины голосов
+const majorityOf = (count) => Math.floor(count / 2) + 1;
 // Подъём в день 1: пара уходит, только если за это больше половины стола
-const LIFT_MAJORITY = Math.floor(SEAT_COUNT / 2) + 1;
+const LIFT_MAJORITY = majorityOf(SEAT_COUNT);
 
 const eventsOf = (spot, type) => spot.publicLog.filter((e) => e.type === type);
 const lastPlayedNight = (spot) => (spot.phase.period === "night" ? spot.phase.number : spot.phase.number - 1);
@@ -273,6 +275,52 @@ export function checkVotes(spot) {
   return issues;
 }
 
+function leaders(ballots) {
+  const top = Math.max(...ballots.map((b) => b.voters.length));
+  return ballots.filter((b) => b.voters.length === top).map((b) => b.target);
+}
+
+const sameSeats = (a, b) => a.length === b.length && a.every((seat) => b.includes(seat));
+
+function liftIssues(spot, event) {
+  const fail = (code, text) => issue(code, `День ${event.day}: ${text}`);
+  if (spot.phase.period === "day" && event.day === spot.phase.number) {
+    return [fail("LIFT_FUTURE", "подъём текущего дня ещё не голосовали")];
+  }
+  const rounds = eventsOf(spot, "vote").filter((e) => e.day === event.day);
+  const index = rounds.indexOf(event);
+  if (index !== rounds.length - 1) {
+    return [fail("LIFT_NOT_LAST", "liftVoters пишутся в последнем голосовании дня")];
+  }
+  const tied = leaders(event.ballots);
+  if (index === 0 || tied.length < 2 || !sameSeats(tied, leaders(rounds[index - 1].ballots))) {
+    return [fail("LIFT_WITHOUT_TIE", "подъём возможен только после повторного равенства тех же кандидатов")];
+  }
+  const living = aliveAtDayStart(spot, event.day);
+  const issues = [];
+  if (tied.length === living.size) {
+    issues.push(fail("LIFT_WHOLE_TABLE", "подъём всего стола не проводится"));
+  }
+  if (event.liftVoters.some((v) => !living.has(v))) {
+    issues.push(fail("LIFT_VOTER_OUT", "за подъём голосует выбывший"));
+  }
+  const left = spot.publicLog
+    .filter((e) => e.type === "eliminated" && e.how === "voted" && e.day === event.day)
+    .map((e) => e.seat);
+  const needed = majorityOf(living.size);
+  if (!sameSeats(left, event.liftVoters.length >= needed ? tied : [])) {
+    issues.push(fail("LIFT_RESULT", `поделившие уходят все вместе, только если за подъём не меньше ${needed} голосов`));
+  }
+  return issues;
+}
+
+// Подъём в день 2 и позже: проверяется только там, где записаны liftVoters
+export function checkLifts(spot) {
+  return eventsOf(spot, "vote")
+    .filter((e) => e.liftVoters !== undefined)
+    .flatMap((e) => liftIssues(spot, e));
+}
+
 export function checkActors(spot) {
   const issues = [];
   for (const { event, aliveBefore } of timeline(spot)) {
@@ -338,7 +386,7 @@ export function checkUniqueIds(spots) {
   return issues;
 }
 
-const RULES = [checkLocation, checkTopic, checkRuleset, checkSeats, checkEliminations, checkLogOrder, checkTags, checkOptions, checkEvaluation, checkHiddenKnowledge, checkTrueRoles, checkFormatVersion, checkVotes, checkActors];
+const RULES = [checkLocation, checkTopic, checkRuleset, checkSeats, checkEliminations, checkLogOrder, checkTags, checkOptions, checkEvaluation, checkHiddenKnowledge, checkTrueRoles, checkFormatVersion, checkVotes, checkLifts, checkActors];
 
 export function checkSpotIntegrity(spot, ctx) {
   return RULES.flatMap((rule) => rule(spot, ctx));

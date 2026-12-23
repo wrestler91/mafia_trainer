@@ -29,11 +29,16 @@ function nominationRow(events) {
   return [row(LOG.nominated, text)];
 }
 
-function voteRow(event) {
+function voteRows(event) {
   const text = event.ballots
     .map((b) => format(LOG.ballot, { target: b.target, voters: b.voters.join(ITEM_JOIN) || LOG.noVoters }))
     .join(BALLOT_JOIN);
-  return row(LOG.voted, text);
+  const voted = row(LOG.voted, text);
+  if (!event.liftVoters) {
+    return [voted];
+  }
+  const voters = event.liftVoters.join(ITEM_JOIN) || LOG.noVoters;
+  return [voted, row(LOG.lift, format(LOG.liftVotesTied, { voters }))];
 }
 
 // Попил первого дня: стол дважды поделился 5:5, поэтому голоса не показываем. Уход обоих — события eliminated
@@ -57,7 +62,7 @@ function dayBlock(spot, day) {
     ...speechRows(spot, day),
     ...events.filter((e) => e.type === "split").flatMap(splitRows),
     ...nominationRow(events.filter((e) => e.type === "nomination")),
-    ...events.filter((e) => e.type === "vote").map(voteRow),
+    ...events.filter((e) => e.type === "vote").flatMap(voteRows),
     ...events.filter((e) => e.type === "eliminated").map(eliminationRow),
   ];
   return { title: `День ${day}`, isDay: true, rows };

@@ -25,7 +25,7 @@
 | `seats` | 10 мест: `n`, `status` (alive/killed/voted/removed), `fouls` (0–4) |
 | `hero` | `seat`, `role` (peaceful/sheriff/mafia/don) |
 | `hiddenKnowledge` | peaceful — пусто; sheriff — `checks` (red/black); mafia — `partners` (мафия + дон); don — `partners` (2 мафии) + `checks` (sheriff/notSheriff) |
-| `publicLog` | события: split (попил первого дня: `seats` — 1-й и его пара, `decidedBy` — 1 или 10, `liftVoters` — голосовавшие за подъём обоих), nomination, vote (ballots со всеми живыми голосами), eliminated, killed, miss, bestMove |
+| `publicLog` | события: split (попил первого дня: `seats` — 1-й и его пара, `decidedBy` — 1 или 10, `liftVoters` — голосовавшие за подъём обоих), nomination, vote (ballots со всеми живыми голосами, необязательно liftVoters — голоса за подъём поделивших после повторного равенства), eliminated, killed, miss, bestMove |
 | `speechTags` | `day`, `speaker`, `tag` из `content/tags.json`, `args` |
 | `question` | `type` (vote/nominate/shoot/check/bestMove/free), `text`, `hint`, `focusSeats` |
 | `options` | 2–5 вариантов `A…E`: `action` (`{type, target}`, `{type: "bestMove", targets}` или `{type: "free", label}`) и `text` |

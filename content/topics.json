@@ -392,6 +392,39 @@
         "calculated"
       ],
       "order": 10
+    },
+    {
+      "role": "sheriff",
+      "slug": "raise-all",
+      "title": "Подъём всех",
+      "summary": "Голосовать ли «поднять всех» с учётом своих проверок",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 11
+    },
+    {
+      "role": "mafia",
+      "slug": "raise-all",
+      "title": "Подъём всех",
+      "summary": "Голосовать ли «поднять всех», если среди поделивших есть свой или только красные",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 6
+    },
+    {
+      "role": "don",
+      "slug": "raise-all",
+      "title": "Подъём всех",
+      "summary": "Голосовать ли «поднять всех», если среди поделивших есть свой или только красные",
+      "layers": [
+        "expert",
+        "calculated"
+      ],
+      "order": 5
     }
   ]
 }

@@ -6,7 +6,7 @@ import path from "node:path";
 import { loadContent } from "../../scripts/lib/load-content.js";
 import { compileValidators } from "../../scripts/lib/schema.js";
 import { validateContent } from "../../scripts/lib/validate.js";
-import { checkFirstDay, checkSpotIntegrity } from "../../scripts/lib/integrity.js";
+import { checkFirstDay, checkLifts, checkSpotIntegrity } from "../../scripts/lib/integrity.js";
 import { loadDemoSpot } from "../helpers/fixtures.js";
 
 const content = await loadContent();
@@ -202,3 +202,54 @@ test("schema accepts a split only on day 1 and decided by seat 1 or 10", () => {
   assert.equal(valid({ ...SPLIT, seats: [1] }), false);
 });
 
+const TIE = [
+  { target: 4, voters: [1, 3, 5, 6] },
+  { target: 7, voters: [4, 7, 8, 9] },
+];
+const round = (ballots, extra = {}) => ({ type: "vote", day: 2, ballots, ...extra });
+const gone = (seat) => ({ type: "eliminated", day: 2, seat, how: "voted" });
+const firstNight = { type: "killed", night: 1, seat: 2 };
+const LATER = { period: "day", number: 3, stage: "speeches" };
+const liftCodes = (events, phase = LATER) => checkLifts({ phase, publicLog: [firstNight, ...events] }).map((i) => i.code);
+const FIVE = [1, 3, 5, 8, 9];
+
+test("lift after a repeated tie passes, fails or gets no votes", () => {
+  assert.deepEqual(liftCodes([round(TIE), round(TIE, { liftVoters: FIVE }), gone(4), gone(7)]), []);
+  assert.deepEqual(liftCodes([round(TIE), round(TIE, { liftVoters: FIVE.slice(1) })]), []);
+  assert.deepEqual(liftCodes([round(TIE), round(TIE, { liftVoters: [] })]), []);
+  assert.deepEqual(liftCodes([round(TIE), round(TIE)]), []);
+});
+
+test("a lift of three at nine is allowed", () => {
+  const three = [
+    { target: 4, voters: [1, 3, 5] },
+    { target: 6, voters: [4, 6, 7] },
+    { target: 7, voters: [8, 9, 10] },
+  ];
+  assert.deepEqual(liftCodes([round(three), round(three, { liftVoters: [] })]), []);
+});
+
+test("lift rule reports every contradiction", () => {
+  const passed = round(TIE, { liftVoters: FIVE });
+  assert.deepEqual(liftCodes([round(TIE), passed], { period: "day", number: 2, stage: "vote" }), ["LIFT_FUTURE"]);
+  assert.deepEqual(liftCodes([passed, round(TIE)]), ["LIFT_NOT_LAST"]);
+  assert.deepEqual(liftCodes([round(TIE, { liftVoters: [] })]), ["LIFT_WITHOUT_TIE"]);
+  const leader = [{ target: 4, voters: [1, 3, 4] }, { target: 7, voters: [5] }];
+  assert.deepEqual(liftCodes([round(TIE), round(leader, { liftVoters: [] })]), ["LIFT_WITHOUT_TIE"]);
+  const other = [TIE[0], { target: 9, voters: [4, 7, 8, 9] }];
+  assert.deepEqual(liftCodes([round(other), round(TIE, { liftVoters: [] })]), ["LIFT_WITHOUT_TIE"]);
+  const living = [1, 3, 4, 5, 6, 7, 8, 9, 10];
+  const table = living.map((n) => ({ target: n, voters: [n] }));
+  assert.deepEqual(liftCodes([round(table), round(table, { liftVoters: [] })]), ["LIFT_WHOLE_TABLE"]);
+  assert.deepEqual(liftCodes([round(TIE), round(TIE, { liftVoters: [2] })]), ["LIFT_VOTER_OUT"]);
+  assert.deepEqual(liftCodes([round(TIE), passed]), ["LIFT_RESULT"]);
+  assert.deepEqual(liftCodes([round(TIE), round(TIE, { liftVoters: [] }), gone(4), gone(7)]), ["LIFT_RESULT"]);
+});
+
+test("schema accepts lift votes on a vote, including none", () => {
+  const valid = (liftVoters) =>
+    validators.spot(mutated((s) => { s.publicLog.find((e) => e.type === "vote").liftVoters = liftVoters; }));
+  assert.equal(valid([]), true);
+  assert.equal(valid([1, 2]), true);
+  assert.equal(valid([1, 1]), false);
+});

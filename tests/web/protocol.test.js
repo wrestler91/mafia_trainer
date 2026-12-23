@@ -65,3 +65,17 @@ test("lift votes render after the split row", () => {
   const rows = buildProtocol(spot).find((b) => b.title === "День 1").rows;
   assert.deepEqual(rows[1], { label: "подъём", text: "За подъём обоих: 4, 5, 7", isResult: false });
 });
+
+test("lift votes of a later day render after the last ballot row", () => {
+  const rowsFor = (extra) => {
+    const spot = loadDemoPublicSpot();
+    const ballots = [{ target: 9, voters: [1] }, { target: 6, voters: [3] }];
+    spot.publicLog.push({ type: "vote", day: 3, ballots }, { type: "vote", day: 3, ballots, ...extra });
+    return buildProtocol(spot).find((b) => b.title === "День 3").rows;
+  };
+  const passed = rowsFor({ liftVoters: [1, 3, 4] });
+  assert.deepEqual(passed.map((r) => r.label).slice(-3), ["голос.", "голос.", "подъём"]);
+  assert.equal(passed.at(-1).text, "За подъём всех поделивших: 1, 3, 4");
+  assert.equal(rowsFor({ liftVoters: [] }).at(-1).text, "За подъём всех поделивших: —");
+  assert.equal(rowsFor({}).some((r) => r.label === "подъём"), false);
+});
