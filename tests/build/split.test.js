@@ -24,7 +24,6 @@ test("speech tags get rendered text", () => {
   const pub = toPublicSpot(loadDemoSpot(), ctx, "a");
   const tag = pub.speechTags.find((t) => t.day === 2 && t.speaker === 6 && t.tag === "check_black");
   assert.equal(tag.text, "Проверка 9: чёрный");
-  assert.equal(pub.speechTags.find((t) => t.tag === "version").text, "Видит чёрными 3, 9");
   assert.throws(() => renderTag({ tag: "nope" }, tagsById));
 });
 

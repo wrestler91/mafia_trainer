@@ -5,7 +5,7 @@ const withFile = (file, issues) => issues.map((i) => ({ file, ...i }));
 
 function checkTagTemplates(tags) {
   return tags.tags
-    .filter((t) => (t.args === "seat" && !t.text.includes("{seat}")) || (t.args === "list" && !t.text.includes("{list}")))
+    .filter((t) => (t.args === "seat" && !t.text.includes("{seat}")) || ((t.args === "list" || t.args === "pair") && !t.text.includes("{list}")))
     .map((t) => ({ file: "tags.json", code: "TAG_TEMPLATE", message: `Тег ${t.id}: в тексте нет плейсхолдера для аргументов` }));
 }
 

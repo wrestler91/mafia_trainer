@@ -242,9 +242,16 @@
     {
       "day": 3,
       "speaker": 5,
-      "tag": "version",
+      "tag": "accuses",
       "args": [
-        3,
+        3
+      ]
+    },
+    {
+      "day": 3,
+      "speaker": 5,
+      "tag": "accuses",
+      "args": [
         9
       ]
     },

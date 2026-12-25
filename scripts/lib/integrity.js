@@ -145,7 +145,7 @@ export function checkTags(spot, ctx) {
       continue;
     }
     const count = t.args?.length ?? 0;
-    const ok = def.args === "none" ? count === 0 : def.args === "seat" ? count === 1 : count >= 1;
+    const ok = def.args === "none" ? count === 0 : def.args === "seat" ? count === 1 : def.args === "pair" ? count === 2 : count >= 1;
     if (!ok) {
       issues.push(issue("TAG_ARGS", `Тег ${t.tag}: неверное число аргументов (${count})`));
     }
@@ -168,7 +168,7 @@ export function checkOptions(spot) {
       issues.push(issue("OPTION_ACTION_TYPE", `Вариант ${opt.key}: действие ${a.type} не подходит вопросу ${spot.question.type}`));
     }
     const targets = a.type === "bestMove" ? a.targets : TARGET_ACTIONS.includes(a.type) ? [a.target] : [];
-    if (targets.some((t) => !alive.has(t))) {
+    if (a.type !== "check" && targets.some((t) => !alive.has(t))) {
       issues.push(issue("OPTION_TARGET_OUT", `Вариант ${opt.key}: цель не в игре`));
     }
     if (spot.question.type === "vote" && a.type === "vote" && !nominated.includes(a.target)) {
@@ -329,7 +329,9 @@ export function checkActors(spot) {
     }
   }
   for (const t of spot.speechTags) {
-    if (!aliveAtDayStart(spot, t.day).has(t.speaker)) {
+    // убитый ночью говорит прощальную речь на следующий день
+    const farewell = eventsOf(spot, "killed").some((k) => k.night === t.day - 1 && k.seat === t.speaker);
+    if (!farewell && !aliveAtDayStart(spot, t.day).has(t.speaker)) {
       issues.push(issue("ACTOR_OUT", `День ${t.day}: говорит выбывший ${t.speaker}`));
     }
   }

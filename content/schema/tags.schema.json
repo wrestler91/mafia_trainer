@@ -16,7 +16,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z_]+$" },
           "group": { "enum": ["role", "check", "position", "version", "vote", "behaviour"] },
-          "args": { "enum": ["none", "seat", "list"] },
+          "args": { "enum": ["none", "seat", "pair", "list"] },
           "text": { "type": "string", "minLength": 1 },
           "engineRelevant": { "type": "boolean" }
         }

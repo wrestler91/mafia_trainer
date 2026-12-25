@@ -257,15 +257,8 @@
         7
       ]
     },
-    {
-      "day": 4,
-      "speaker": 7,
-      "tag": "version",
-      "args": [
-        10,
-        1
-      ]
-    },
+    { "day": 4, "speaker": 7, "tag": "accuses", "args": [10] },
+    { "day": 4, "speaker": 7, "tag": "accuses", "args": [1] },
     {
       "day": 4,
       "speaker": 10,

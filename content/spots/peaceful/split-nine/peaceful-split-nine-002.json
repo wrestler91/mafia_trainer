@@ -101,15 +101,8 @@
         8
       ]
     },
-    {
-      "day": 2,
-      "speaker": 8,
-      "tag": "version",
-      "args": [
-        6,
-        3
-      ]
-    },
+    { "day": 2, "speaker": 8, "tag": "accuses", "args": [6] },
+    { "day": 2, "speaker": 8, "tag": "accuses", "args": [3] },
     {
       "day": 2,
       "speaker": 6,

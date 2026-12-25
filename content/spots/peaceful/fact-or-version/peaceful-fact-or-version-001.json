@@ -214,15 +214,8 @@
         5
       ]
     },
-    {
-      "day": 3,
-      "speaker": 5,
-      "tag": "version",
-      "args": [
-        9,
-        6
-      ]
-    }
+    { "day": 3, "speaker": 5, "tag": "accuses", "args": [9] },
+    { "day": 3, "speaker": 5, "tag": "accuses", "args": [6] }
   ],
   "question": {
     "type": "free",

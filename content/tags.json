@@ -24,6 +24,41 @@
       "engineRelevant": true
     },
     {
+      "id": "asked_check",
+      "group": "check",
+      "args": "seat",
+      "text": "Попросил проверить игрока {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "asked_self_check",
+      "group": "check",
+      "args": "none",
+      "text": "Попросил проверку в себя",
+      "engineRelevant": true
+    },
+    {
+      "id": "said_unchecked",
+      "group": "check",
+      "args": "seat",
+      "text": "Сказал, что игрок {seat} не проверяется",
+      "engineRelevant": true
+    },
+    {
+      "id": "will_claim_sheriff",
+      "group": "role",
+      "args": "none",
+      "text": "Сказал, что будет вскрываться шерифом",
+      "engineRelevant": true
+    },
+    {
+      "id": "wont_claim_sheriff",
+      "group": "role",
+      "args": "none",
+      "text": "Сказал, что не будет вскрываться шерифом",
+      "engineRelevant": true
+    },
+    {
       "id": "accuses",
       "group": "position",
       "args": "seat",
@@ -38,10 +73,66 @@
       "engineRelevant": true
     },
     {
-      "id": "version",
-      "group": "version",
-      "args": "list",
-      "text": "Видит чёрными {list}",
+      "id": "fits_version",
+      "group": "position",
+      "args": "seat",
+      "text": "Вписывается в версию шерифа {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "trusts_sheriff",
+      "group": "position",
+      "args": "seat",
+      "text": "Верит больше шерифу {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "distrusts_sheriff",
+      "group": "position",
+      "args": "seat",
+      "text": "Не верит в шерифство игрока {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "sheriff_opened",
+      "group": "position",
+      "args": "seat",
+      "text": "Заявляет, что ему вскрылся шерифом игрок номер {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "suspects",
+      "group": "position",
+      "args": "seat",
+      "text": "Подозревает {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "not_red",
+      "group": "position",
+      "args": "seat",
+      "text": "Не считает красным {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "black_between",
+      "group": "position",
+      "args": "pair",
+      "text": "Считает, что между игроками {list} есть чёрный",
+      "engineRelevant": true
+    },
+    {
+      "id": "red_sure",
+      "group": "position",
+      "args": "seat",
+      "text": "Уверенно называет красным {seat}",
+      "engineRelevant": true
+    },
+    {
+      "id": "red_lean",
+      "group": "position",
+      "args": "seat",
+      "text": "Называет больше красным {seat}",
       "engineRelevant": true
     },
     {

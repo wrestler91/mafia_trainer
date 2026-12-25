@@ -37,7 +37,7 @@ export function renderTag(tag, tagsById) {
     throw new Error(`Unknown speech tag: ${tag.tag}`);
   }
   const args = tag.args ?? [];
-  return fillTemplate(def.text, { seat: args[0], list: args.join(", ") });
+  return fillTemplate(def.text, { seat: args[0], list: args.join(def.args === "pair" ? " и " : ", ") });
 }
 
 export function toPublicSpot(spot, { topics, rulesets, tags }, analysisFile) {
